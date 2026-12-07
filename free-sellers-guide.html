@@ -103,7 +103,7 @@
       <button type="button" class="sg-skip" id="sg-skip">Skip, I'm all set</button>
     </div>
     <p class="sg-addr-done" id="sg-addr-done" hidden style="margin:18px 0 0;font-weight:700;color:var(--gold-ink)">Got it. Jonathan will email your value note.</p>
-    <p class="sg-talk">Prefer to talk? Call or text <a href="tel:8189347576">(818) 934-7576</a></p>
+    <p class="sg-talk">Prefer to talk? Call or text <a href="tel:+13108614572">(310) 861-4572</a></p>
   </div>
   <p class="form-error" id="sg-err" role="alert" style="display:none;margin:12px 0 0;color:#a33;font-size:15px"></p>
 </form>
@@ -126,13 +126,13 @@
 <p class="sg-disc">General information only, not legal, tax or financial advice. Jonathan is a licensed real estate agent, not an attorney or CPA. If your property is currently listed, please disregard.</p>
 </div>
 </main>
-<footer class="footer"><div class="wrap"><div>Jonathan Lopez, CalDRE #02282844 | Jim Sandoval Group | Park Regency Realty, CalDRE #01231306<br><a href="tel:8189347576">(818) 934-7576</a></div><div class="footer-links"><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a></div></div></footer>
+<footer class="footer"><div class="wrap"><div>Jonathan Lopez, CalDRE #02282844 | Jim Sandoval Group | Park Regency Realty, CalDRE #01231306<br><a href="tel:+13108614572">(310) 861-4572</a></div><div class="footer-links"><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a></div></div></footer>
 <script>(function(){
 // Same Web3Forms JSON POST + FUB pixel submit mechanism as /home-value-m (2-step: name+email, then optional address).
 // ?preview=1 skips real sends; ?preview=1&step=2 renders step 2.
 var f=document.getElementById('sg-form'),err=document.getElementById('sg-err');
 var PREVIEW=/[?&]preview=1\b/.test(location.search);
-var ERR='Sorry, something went wrong sending your request. Please try again, or call or text Jonathan at <a href="tel:8189347576">(818) 934-7576</a>.';
+var ERR='Sorry, something went wrong sending your request. Please try again, or call or text Jonathan at <a href="tel:+13108614572">(310) 861-4572</a>.';
 function $(i){return document.getElementById(i)}
 function go(n){$('sg-step1').hidden=n!=1;$('sg-step2').hidden=n!=2;err.style.display='none'}
 function send(obj){if(PREVIEW){console.log('[preview] would send',Object.keys(obj));return Promise.resolve()}

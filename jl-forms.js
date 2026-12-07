@@ -16,8 +16,8 @@
     accessKey: "1e05f524-7137-4686-aa6b-d3e659f76eb2",          // the same key your current forms use
     fromName:  "Jonathan Lopez Real Estate Website",
     endpoint:  "https://api.web3forms.com/submit",
-    phone:     "(818) 934-7576",
-    phoneHref: "tel:8189347576"
+    phone:     "(310) 861-4572",
+    phoneHref: "tel:+13108614572"
   };
   /* ------------------------------ */
 
