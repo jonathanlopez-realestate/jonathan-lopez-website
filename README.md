@@ -102,3 +102,13 @@ All colors live as CSS variables in `style.css`, so this was a single-file updat
 - No fabricated stats — every page sources real data.
 - No AI-generated images.
 - **Legal/tax content gets a visible disclaimer block** (added 2026-07-28, new `.disclaimer` class in `style.css`): any page touching probate, tax rates, Prop 19, or similar legal/tax specifics needs a standalone disclaimer stating Jonathan isn't an attorney/CPA and that the cited laws/figures can change, not just a passing mention folded into prose. First applied to `blog/inherited-a-house-woodland-hills.html`. Apply to any future content on the same kind of topic.
+
+## CLEAN URLS ONLY (Jonathan, 12/7/2026: "make sure all are like that moving forward")
+Cloudflare Pages serves pages at extensionless addresses and 308-redirects the `.html` versions. Every public URL must be the clean form:
+- sitemap `<loc>`, `<link rel="canonical">`, `<meta property="og:url">`, JSON-LD `url` / `@id` / `item` / `mainEntityOfPage`, and internal `<a href>` links.
+- `/blog/xyz.html` -> `/blog/xyz`; `/about.html` -> `/about`; `/blog/index.html` -> `/blog/`; `/index.html` -> `/`. File names on disk stay `*.html`.
+- **Before any push**, run the check (exit 1 = problem found):
+  `python3 /workspace/seo-weekly/tools/clean_site_urls.py <repo-root> --check`
+  `python3 /workspace/seo-weekly/tools/check_canonical.py` (sitemap vs canonical/og:url)
+- To fix a tree in place: `python3 /workspace/seo-weekly/tools/clean_site_urls.py <repo-root>`
+- The blog/sitemap generator scripts under `/workspace` (e.g. `/workspace/gbp-run/build180.py`) now end with a clean-URL guard that runs this automatically.
