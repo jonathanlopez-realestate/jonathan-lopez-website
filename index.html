@@ -615,6 +615,8 @@ form[data-dir="back"] .step:not([hidden]){animation-name:stepBack}
 }
 
 /* Neighborhoods + neighborhood pages in the full-screen menu */
+/* Hide the chat bubble (widgetbe iframe) while the full-screen menu is open, so it can't cover the menu items (Jonathan approved 12/7/2026) */
+body.menu-open iframe[name="widgetCta"]{visibility:hidden!important;pointer-events:none!important}
 @media(max-width:767px){.menu{padding-top:18px;padding-bottom:18px}.menu-list a{padding:11px 0}.menu-list li.menu-sub a{padding:2px 0 9px 30px}}
 .menu{overflow-y:auto}
 .menu-list li.menu-sub{border-bottom:0}
@@ -1060,7 +1062,7 @@ form[data-dir="back"] .step:not([hidden]){animation-name:stepBack}
 
   /* ---------- Menu ---------- */
   var menu=$("#menu"),openBtn=$(".menu-btn"),closeBtn=$(".menu-close");
-  function setMenu(open){menu.classList.toggle("is-open",open);openBtn.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":"";if(open)setTimeout(function(){closeBtn.focus()},50);else openBtn.focus()}
+  function setMenu(open){menu.classList.toggle("is-open",open);openBtn.setAttribute("aria-expanded",String(open));document.body.style.overflow=open?"hidden":"";document.body.classList.toggle("menu-open",open);if(open)setTimeout(function(){closeBtn.focus()},50);else openBtn.focus()}
   openBtn.addEventListener("click",function(){setMenu(true)});
   closeBtn.addEventListener("click",function(){setMenu(false)});
   $$("[data-close]",menu).forEach(function(a){a.addEventListener("click",function(){setMenu(false)})});

@@ -393,3 +393,5 @@ form[data-dir="back"] .step:not([hidden]){animation-name:stepBack}
 .menu-list li.menu-sub{border-bottom:0}
 .menu-list li.menu-sub a{font-size:clamp(20px,3vw,30px);padding:6px 0 14px 30px;color:var(--gold-light)}
 .menu-list li:nth-child(9) a{transition-delay:.4s}.menu-list li:nth-child(10) a{transition-delay:.45s}
+/* Hide the chat bubble (widgetbe iframe) while the full-screen menu is open, so it can't cover the menu items (Jonathan approved 12/7/2026) */
+body.menu-open iframe[name="widgetCta"]{visibility:hidden!important;pointer-events:none!important}
