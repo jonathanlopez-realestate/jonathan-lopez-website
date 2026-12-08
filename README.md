@@ -103,6 +103,11 @@ All colors live as CSS variables in `style.css`, so this was a single-file updat
 - No AI-generated images.
 - **Legal/tax content gets a visible disclaimer block** (added 2026-07-28, new `.disclaimer` class in `style.css`): any page touching probate, tax rates, Prop 19, or similar legal/tax specifics needs a standalone disclaimer stating Jonathan isn't an attorney/CPA and that the cited laws/figures can change, not just a passing mention folded into prose. First applied to `blog/inherited-a-house-woodland-hills.html`. Apply to any future content on the same kind of topic.
 
+## NEIGHBORHOOD PAGES (first published 12/7/2026)
+- Neighborhood guides live under `neighborhoods/` and are served at clean URLs, e.g. `neighborhoods/walnut-acres.html` -> `/neighborhoods/walnut-acres`.
+- Each new neighborhood page: add it to `sitemap.xml` (clean `<loc>`, publish-date `<lastmod>`) and add one internal link from a relevant page (the Walnut Acres page is linked from `/woodland-hills-market-update`, 91364 vs 91367 section).
+- Run the clean-URL checks below before pushing. Each page needs Jonathan's yes before publishing.
+
 ## CLEAN URLS ONLY (Jonathan, 12/7/2026: "make sure all are like that moving forward")
 Cloudflare Pages serves pages at extensionless addresses and 308-redirects the `.html` versions. Every public URL must be the clean form:
 - sitemap `<loc>`, `<link rel="canonical">`, `<meta property="og:url">`, JSON-LD `url` / `@id` / `item` / `mainEntityOfPage`, and internal `<a href>` links.
