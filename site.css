@@ -218,3 +218,7 @@ main{position:relative;isolation:isolate}
 .nav .nav-more-btn .menu-icon i:nth-child(2){background:var(--gold-light)}
 }
 @media(max-width:360px){.nav-call{padding:10px 9px;font-size:10px!important}.brand-descriptor{display:none}}
+
+/* Neighborhoods in the hamburger dropdown (Jonathan 12/7/2026: top bar stays Seller's Guide / First-Time Buyers / Blog) */
+.nav-more-panel a.nav-nbhd-sub{padding-left:20px;font-weight:600;color:#e8dcc6}
+.nav-more-panel a.nav-nbhd-sub:before{content:"\203A";margin-right:8px;color:var(--gold-light,#d8c19b)}

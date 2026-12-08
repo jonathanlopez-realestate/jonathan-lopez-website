@@ -386,3 +386,10 @@ form[data-dir="back"] .step:not([hidden]){animation-name:stepBack}
   .f--lg>label{top:43px}
   .cols{gap:0}
 }
+
+/* Neighborhoods + neighborhood pages in the full-screen menu */
+@media(max-width:767px){.menu{padding-top:18px;padding-bottom:18px}.menu-list a{padding:11px 0}.menu-list li.menu-sub a{padding:2px 0 9px 30px}}
+.menu{overflow-y:auto}
+.menu-list li.menu-sub{border-bottom:0}
+.menu-list li.menu-sub a{font-size:clamp(20px,3vw,30px);padding:6px 0 14px 30px;color:var(--gold-light)}
+.menu-list li:nth-child(9) a{transition-delay:.4s}.menu-list li:nth-child(10) a{transition-delay:.45s}

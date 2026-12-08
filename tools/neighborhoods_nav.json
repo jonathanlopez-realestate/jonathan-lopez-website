@@ -1,0 +1,7 @@
+{
+  "_comment": "Published neighborhood pages shown in the site menus (hamburger dropdown on inner pages and blog posts, full-screen menu on the homepage/ask/street-report). Add a new published page here, then run: python3 tools/update_neighborhood_nav.py . Use clean extensionless URLs only.",
+  "hub": {"label": "Neighborhoods", "url": "/neighborhoods/"},
+  "neighborhoods": [
+    {"label": "Walnut Acres", "url": "/neighborhoods/walnut-acres"}
+  ]
+}
