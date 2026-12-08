@@ -105,6 +105,7 @@ All colors live as CSS variables in `style.css`, so this was a single-file updat
 
 ## NEIGHBORHOOD PAGES (first published 12/7/2026)
 - Neighborhood guides live under `neighborhoods/` and are served at clean URLs, e.g. `neighborhoods/walnut-acres.html` -> `/neighborhoods/walnut-acres`.
+- The hub page is `neighborhoods/index.html` -> `/neighborhoods/` (lists published neighborhood guides; linked from the homepage footer under "Explore" and from each guide's visible breadcrumb). Keep the URL slug `/neighborhoods/<neighborhood>` (neighborhood name; city is in the title/H1).
 - Each new neighborhood page: add it to `sitemap.xml` (clean `<loc>`, publish-date `<lastmod>`) and add one internal link from a relevant page (the Walnut Acres page is linked from `/woodland-hills-market-update`, 91364 vs 91367 section).
 - Run the clean-URL checks below before pushing. Each page needs Jonathan's yes before publishing.
 
