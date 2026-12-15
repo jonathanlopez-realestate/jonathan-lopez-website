@@ -130,19 +130,83 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
 </script>
 <!-- end deferred FUB Widget Tracker Code -->
 <script defer src="/assets/scroll.js"></script>
+<style>
+/* Seller lead form on /selling (added 12/14/2026): same 2-step form as /free-sellers-guide, same Web3Forms + FUB pixel delivery */
+.sy-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);grid-template-areas:"h1 form" "meta form" "lead form" "rest form";column-gap:48px;align-items:start}
+.sy-layout>h1{grid-area:h1}.sy-layout>.post-meta{grid-area:meta}.sy-lead{grid-area:lead}.sy-rest{grid-area:rest}
+.sy-formcol{grid-area:form;position:sticky;top:24px;margin:0 0 24px}
+.sy-formcol .contact-form{margin:0;padding:26px;border-top:3px solid var(--gold)}
+.sy-eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
+.sy-formcol .sy-title{font:300 26px/1.25 Lato,Arial,sans-serif;margin:0 0 18px;color:var(--night)}
+.sy-step[hidden]{display:none}
+.sy-step h2{font:300 26px/1.25 Lato,Arial,sans-serif;margin:0 0 6px;color:var(--night)}
+.sy-formcol .sy-step p{margin:0 0 16px;font-size:16px;line-height:1.6}
+.sy-formcol .btn{width:100%}
+.sy-big{min-height:60px;font-size:13px}
+.btn-dark{background:var(--night);color:var(--white);border-color:var(--night)}
+.sy-opt{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.sy-fine{font-size:12.5px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+.sy-skip{display:block;margin:14px 0 0;text-align:center;font-size:14px;color:var(--muted);text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;width:100%}
+.sy-talk{font-size:14px;color:var(--muted);margin:18px 0 0;text-align:center}
+.sy-addr-done{margin:18px 0 0;font-weight:700;color:var(--gold-ink)}
+.sy-addr-done[hidden],.sy-addr[hidden]{display:none}
+@media(max-width:900px){
+.sy-layout{display:block}
+.sy-formcol{position:static;margin:0 0 32px}
+.sy-layout>.post-meta{margin-bottom:22px}
+.sy-formcol .contact-form{padding:20px}
+}
+</style>
 </head>
 <body>
 
 <div class="top"><div class="wrap"><span>Woodland Hills &amp; the San Fernando Valley</span><span>CA DRE #02282844</span></div></div><header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="Jonathan Lopez Real Estate home"><span class="brand-mark" aria-hidden="true">JL</span><span class="brand-descriptor">Real Estate</span></a><nav class="links" aria-label="Main navigation"><a href="/free-sellers-guide">Seller's Guide</a><a href="/first-time-buyers">First-Time Buyers</a><a href="/blog/">Blog</a><div class="nav-more"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel" aria-label="Open menu"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="nav-more-panel" id="nav-more-panel" hidden><a class="nav-more-mobile" href="/free-sellers-guide">Seller's Guide</a><a class="nav-more-mobile" href="/first-time-buyers">First-Time Buyers</a><a class="nav-more-mobile" href="/blog/">Blog</a><a href="/about">About</a><a href="/search">Search Homes</a><a href="/woodland-hills-market-update">Woodland Hills Market Update</a><!-- nbhd-nav:start --><a class="nav-nbhd" href="/neighborhoods/">Neighborhoods</a><a class="nav-nbhd-sub" href="/neighborhoods/walnut-acres">Walnut Acres</a><a class="nav-nbhd-sub" href="/neighborhoods/kingswood">Kingswood</a><!-- nbhd-nav:end --><a href="/contact">Contact</a></div></div><a class="nav-call" href="/contact">Contact</a></nav></div></header>
 
 <main class="wrap">
-<article class="post">
+<article class="post sy-layout">
 
 <h1>Sell Your Home in Woodland Hills</h1>
 <p class="post-meta">Jonathan Lopez, Woodland Hills Realtor | Jim Sandoval Group | CA DRE #02282844 | Market data updated Dec 4, 2026</p>
 
-<p>Selling a home in Woodland Hills comes down to one thing more than any other: whether the price on day one matches what buyers are proving comparable homes are worth. Here are the latest closed-sale numbers from CRMLS, what they mean for your timeline, and how I approach getting a home sold at the right price.</p>
 
+<!-- sy-form:start (seller lead form, 2 steps; delivery = Web3Forms email to jonathanlopez.agent + existing FUB pixel) -->
+<aside class="sy-formcol" id="seller-form" aria-label="Request a home value or selling consultation">
+<form class="contact-form" id="sy-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+  <input type="hidden" name="access_key" value="1e05f524-7137-4686-aa6b-d3e659f76eb2">
+  <input type="hidden" name="subject" value="Selling page request - /selling">
+  <input type="hidden" name="from_name" value="Jonathan Lopez Real Estate Website">
+  <input type="hidden" name="source" value="Selling Page - /selling">
+  <input type="hidden" name="page" value="/selling">
+  <textarea name="Message" id="sy-note" readonly tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">Selling Page - /selling</textarea>
+  <input type="checkbox" name="botcheck" class="honeypot-field" tabindex="-1" autocomplete="off" style="display:none">
+  <div class="sy-step" id="sy-step1" data-step="1">
+    <p class="sy-eyebrow">Selling in Woodland Hills</p>
+    <p class="sy-title">What's your home worth? Get a private valuation from Jonathan.</p>
+    <div class="form-field"><label for="sy-name">First name *</label><input type="text" id="sy-name" name="First Name" placeholder="First name" autocomplete="given-name" required></div>
+    <div class="form-field"><label for="sy-email">Email address *</label><input type="email" id="sy-email" name="Email Address" placeholder="you@email.com" autocomplete="email" required></div>
+    <button type="submit" class="btn sy-big" id="sy-submit">Request My Home Value</button>
+    <p class="sy-fine"><a href="/privacy-policy">Privacy Policy</a></p>
+  </div>
+  <div class="sy-step" id="sy-step2" data-step="2" hidden>
+    <h2 id="sy-thanks">Thank you. Your request is in.</h2>
+    <div class="sy-addr" id="sy-addr-box">
+      <p>Optional: add your address for a more accurate value.</p>
+      <div class="form-field"><label for="sy-addr">Add your address <span class="sy-opt">(optional)</span></label><input type="text" id="sy-addr" name="Property Address" placeholder="1234 Your St, City, CA" autocomplete="street-address"></div>
+      <div class="form-field"><label for="sy-phone">Best number to reach you <span class="sy-opt">(optional)</span></label><input type="tel" id="sy-phone" name="Phone" inputmode="tel" autocomplete="tel" placeholder="(818) 555-1234"></div>
+      <button type="button" class="btn btn-dark sy-big" id="sy-addr-send">Send My Details</button>
+      <button type="button" class="sy-skip" id="sy-skip">Skip, I'm all set</button>
+    </div>
+    <p class="sy-addr-done" id="sy-addr-done" hidden>Got it. Jonathan will email your value note.</p>
+    <p class="sy-talk">Prefer to talk? Call or text <a href="tel:+13108614572">(310) 861-4572</a></p>
+  </div>
+  <p class="form-error" id="sy-err" role="alert" style="display:none;margin:12px 0 0;color:#a33;font-size:15px"></p>
+</form>
+</aside>
+<!-- sy-form:end -->
+
+<p class="sy-lead">Selling a home in Woodland Hills comes down to one thing more than any other: whether the price on day one matches what buyers are proving comparable homes are worth. Here are the latest closed-sale numbers from CRMLS, what they mean for your timeline, and how I approach getting a home sold at the right price.</p>
+
+<div class="sy-rest">
 <h2>How fast can you sell a house in Woodland Hills?</h2>
 <ul>
 <li><strong>26 days:</strong> the median days on market for the 36 single-family homes that closed in November 2026, down from 56 days in October and 36 days in November 2025.</li>
@@ -220,11 +284,52 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
   <p>If your property is currently listed with another broker, please disregard.</p>
 </div>
 
+</div>
 </article>
 </main>
 
 <footer class="footer"><div class="wrap"><div>Jonathan Lopez, Woodland Hills Realtor | CA DRE #02282844 | Jim Sandoval Group | Park Regency Realty | Equal Housing Opportunity<br><a href="tel:+13108614572">(310) 861-4572</a></div><div class="footer-links"><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a></div></div></footer>
 
+<script>(function(){
+// Selling page form: same Web3Forms JSON POST + FUB pixel submit mechanism as /free-sellers-guide (2-step: name+email, then optional address + optional phone).
+// ?preview=1 skips real sends; ?preview=1&step=2 renders step 2.
+var SRC='Selling Page - /selling';
+var f=document.getElementById('sy-form'),err=document.getElementById('sy-err');
+var PREVIEW=/[?&]preview=1\b/.test(location.search);
+var ERR='Sorry, something went wrong sending your request. Please try again, or call or text Jonathan at <a href="tel:+13108614572">(310) 861-4572</a>.';
+function $(i){return document.getElementById(i)}
+function go(n){$('sy-step1').hidden=n!=1;$('sy-step2').hidden=n!=2;err.style.display='none'}
+function send(obj){if(PREVIEW){console.log('[preview] would send',Object.keys(obj));return Promise.resolve()}
+ return fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(obj)}).then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(!x.ok||j.success===false)throw 0})})}
+function base(src,subject){var o={};['access_key','from_name','botcheck'].forEach(function(k){var x=f.querySelector('[name='+k+']');if(x)o[k]=x.type==='checkbox'?x.checked:x.value});
+ o.subject=subject;o.source=src;o.page='/selling';o['First Name']=$('sy-name').value.trim();o['Email Address']=$('sy-email').value.trim();return o}
+f.addEventListener('submit',function(e){e.preventDefault();
+ if($('sy-step1').hidden)return;
+ var nm=$('sy-name'),em=$('sy-email');
+ if(!nm.value.trim()){nm.setCustomValidity('Please enter your first name.');nm.reportValidity();nm.setCustomValidity('');return}
+ if(!em.value.trim()||!em.checkValidity()){em.reportValidity();return}
+ var b=$('sy-submit');b.disabled=true;b.textContent='Sending...';
+ $('sy-note').value=SRC;
+ var o=base(SRC,'Selling page request - /selling');o.Message=SRC;
+ send(o).then(function(){
+  var fn=nm.value.trim().split(/\s+/)[0];$('sy-thanks').textContent=fn?'Thank you, '+fn+'. Your request is in.':'Thank you. Your request is in.';
+  b.disabled=false;b.textContent='Request My Home Value';go(2);
+ }).catch(function(){b.disabled=false;b.textContent='Request My Home Value';err.innerHTML=ERR;err.style.display='block'})});
+$('sy-addr-send').addEventListener('click',function(){var a=$('sy-addr').value.trim(),ph=$('sy-phone').value.trim();if(!a&&!ph){$('sy-addr').focus();return}
+ var b=this;b.disabled=true;b.textContent='Sending...';
+ var what=a&&ph?'Address + Phone':a?'Address':'Phone';
+ $('sy-note').value=SRC+' - '+what+(a?' - '+a:'')+(ph?' - Phone: '+ph:'');
+ var o=base(SRC+' - '+what,'Selling page '+(a&&ph?'address and phone':a?'address':'phone')+' added - /selling');if(a)o['Property Address']=a;if(ph)o.Phone=ph;o.Message=$('sy-note').value;
+ send(o).then(function(){
+  // Re-post full record (name, email, address, phone) to the FUB pixel so it matches the same lead; our submit handler returns early on step 2.
+  try{f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}catch(_){}
+  if(PREVIEW)window.__fubRepost=1;
+  if(!a)$('sy-addr-done').textContent='Got it, thank you.';
+  $('sy-addr-box').hidden=true;$('sy-addr-done').hidden=false;
+ }).catch(function(){b.disabled=false;b.textContent='Send My Details';err.innerHTML=ERR;err.style.display='block'})});
+$('sy-skip').addEventListener('click',function(){$('sy-addr-box').hidden=true});
+if(PREVIEW&&/[?&]step=2\b/.test(location.search)){go(2)}
+})();</script>
 <script defer src="/assets/nav.js?v=20261031"></script>
 </body>
 </html>
