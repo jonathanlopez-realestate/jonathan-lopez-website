@@ -141,16 +141,13 @@
   }
 
   .main-wrap {
-    max-width: 1080px;
+    max-width: 680px;
     margin: -28px auto 64px;
     padding: 0 16px;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 24px;
-    align-items: start;
+    display: block;
   }
   @media (max-width: 860px) {
-    .main-wrap { grid-template-columns: 1fr; margin-top: -20px; }
+    .main-wrap { margin-top: -20px; }
     .header-phone { display: none; }
   }
 
@@ -419,6 +416,19 @@
   .consent-note a { color: var(--gold-light); }
   .result-thanks { font-size: 14px; color: var(--gold-light); margin: -6px 0 16px; }
   [hidden] { display: none !important; }
+
+  .wizard-screen { animation: wizIn 0.28s ease both; }
+  @keyframes wizIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .progress { display: flex; gap: 8px; margin: 0 0 16px; }
+  .progress span { flex: 1; height: 4px; border-radius: 999px; background: rgba(41,51,58,0.14); }
+  .card-dark .progress span { background: rgba(246,243,237,0.18); }
+  .progress span.done { background: var(--gold); }
+  .card-dark .progress span.done { background: var(--gold-light); }
+  .step1-cta { margin-top: 26px; }
+  .step-note { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  .summary-chip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; background: rgba(216,193,155,0.10); border: 1px solid rgba(216,193,155,0.32); border-radius: 12px; padding: 10px 14px; margin: 0 0 18px; }
+  .summary-chip .chip-text { font-size: 13.5px; color: var(--ivory); }
+  .link-btn { appearance: none; background: none; border: none; padding: 0; color: var(--gold-light); font: 500 13px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
 </style>
 <!-- begin deferred FUB Widget Tracker Code -->
 <script>
@@ -457,8 +467,9 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
   </section>
 
   <main class="main-wrap">
-    <!-- STEP 1: INPUTS -->
-    <section class="card" aria-label="Step 1 Home Details">
+    <!-- SCREEN 1: PROPERTY INPUTS ONLY -->
+    <section class="card wizard-screen" id="screen1" aria-label="Step 1 Home Details">
+      <div class="progress" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
       <div class="step-pill">Step 1 of 3 &bull; Your Property</div>
       <h2>Enter Your Estimate</h2>
 
@@ -511,11 +522,18 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
           <button type="button" class="pill-btn" data-value="Just exploring">Just Exploring</button>
         </div>
       </div>
+
+      <div class="step1-cta">
+        <button type="button" class="btn-primary" id="toStep2Btn">Unlock My Net-Proceeds Estimate</button>
+        <p class="step-note">Takes about 30 seconds &bull; Free &amp; confidential</p>
+      </div>
     </section>
 
-    <!-- STEP 2: LEAD GATE (required to unlock) + STEP 3: UNLOCKED RESULT -->
-    <section class="card card-dark" aria-label="Step 2 unlock your estimate and Step 3 your net proceeds">
+    <!-- SCREEN 2: LEAD GATE ONLY -->
+    <section class="card card-dark wizard-screen" id="screen2" aria-label="Step 2 unlock your estimate" hidden>
       <div id="gatePanel">
+        <div class="progress" aria-hidden="true"><span class="done"></span><span class="done"></span><span></span></div>
+        <div class="summary-chip"><span class="chip-text" id="summaryChip2"></span><button type="button" class="link-btn" id="editFromStep2">&larr; Edit numbers</button></div>
         <div class="step-pill">Step 2 of 3 &bull; Unlock Your Estimate</div>
         <h2>Where Should We Send Your Net-Proceeds Estimate?</h2>
         <p class="gate-intro">Enter your name, email, and mobile phone to unlock your itemized net walk-away range for your <span id="gateArea">Woodland Hills</span> home. Jonathan can then prepare a custom closed-comp net sheet for you.</p>
@@ -532,12 +550,18 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
             <div class="gate-field"><label for="leadPhone">Mobile Phone *</label><input type="tel" id="leadPhone" name="Phone" class="text-input" placeholder="Mobile Phone (e.g. 818-555-0199)" autocomplete="tel" inputmode="tel" required></div>
           </div>
           <p class="consent-note">By unlocking your estimate, you agree Jonathan Lopez may contact you by phone, text, or email about your home's value. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
-          <button type="submit" class="btn-primary" id="submitBtn">Unlock My Net-Proceeds Estimate</button>
+          <button type="submit" class="btn-primary" id="submitBtn">See My Net-Proceeds Breakdown</button>
         </form>
         <div class="status-box" id="statusBox" role="alert" aria-live="polite"></div>
+        <p class="disclaimer">*Illustrative estimate only&mdash;not tax, legal, appraisal, or brokerage advice.</p>
       </div>
+    </section>
 
-      <div id="resultPanel" hidden>
+    <!-- SCREEN 3: RESULT ONLY -->
+    <section class="card card-dark wizard-screen" id="screen3" aria-label="Step 3 your net proceeds" hidden>
+      <div id="resultPanel">
+        <div class="progress" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="done"></span></div>
+        <div class="summary-chip"><span class="chip-text" id="summaryChip3"></span><button type="button" class="link-btn" id="editFromStep3">&larr; Edit numbers</button></div>
         <div class="step-pill">Step 3 of 3 &bull; Your Instant Net Breakdown</div>
         <h2>Your Estimated Proceeds</h2>
         <p class="result-thanks" id="resultThanks">Thank you. Your estimate is unlocked below.</p>
@@ -620,7 +644,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
     const r = compute();
     const parts = ["Source: " + srcTag, "Neighborhood: " + state.neighborhood];
     if (includeNumbers) parts.push("Est. Value: " + fmt(r.val), "Mortgage: " + fmt(r.mort), "Est. Net: " + fmt(r.netLow) + " - " + fmt(r.netHigh));
-    parts.push("Timeline: " + state.timeline, "Tags: " + srcTag + ", " + state.neighborhood + ", SFV_Net_Calc");
+    parts.push("Timeline: " + state.timeline, "Tags: " + Array.from(new Set([srcTag, state.neighborhood, "SFV_Net_Calc"])).join(", "));
     return parts.join(" | ");
   }
 
@@ -629,6 +653,10 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
     $("homeValueLabel").textContent = fmt(state.homeValue);
     $("mortgageLabel").textContent = fmt(state.mortgage);
     $("gateArea").textContent = state.neighborhood;
+    const short = (n) => n >= 1000000 ? "$" + (n / 1000000).toFixed(2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1000) + "K";
+    const chip = state.neighborhood + " \u00b7 Est. " + short(state.homeValue) + " \u00b7 Mortgage " + (state.mortgage > 0 ? short(state.mortgage) : "$0");
+    $("summaryChip2").textContent = chip;
+    $("summaryChip3").textContent = chip;
     $("fubCity").value = state.neighborhood;
     $("fubSrc").value = srcTag;
     // Before unlock, the off-screen Message carries NO net-proceeds numbers.
@@ -679,10 +707,8 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
   function showError(msg) { const b = $("statusBox"); b.textContent = msg; b.classList.add("show"); }
 
   const form = $("leadForm");
-  let pixelForwarded = false;
-
   form.addEventListener("submit", async (e) => {
-    if (pixelForwarded) { pixelForwarded = false; return; } // let the forwarded native submit reach the FUB pixel
+    // Native submit only: the FUB pixel listens for this one event. No synthetic submit is dispatched (avoids duplicate hits).
     e.preventDefault();
     if (state.unlocked) return;
 
@@ -707,9 +733,6 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
     try { if (typeof window.initFubPixel === "function") window.initFubPixel(); } catch (_) {}
     if (PREVIEW) {
       window.__previewFubFields = { "Full Name": name, "Email Address": email, "Phone": phone, City: state.neighborhood, src: srcTag, Message: $("fubNote").value };
-    } else {
-      pixelForwarded = true;
-      try { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); } catch (_) { pixelForwarded = false; }
     }
 
     const payload = {
@@ -721,7 +744,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
       "Email Address": email,
       "City": state.neighborhood,
       "src": srcTag,
-      "Tags": [srcTag, state.neighborhood, "SFV_Net_Calc"].join(", "),
+      "Tags": Array.from(new Set([srcTag, state.neighborhood, "SFV_Net_Calc"])).join(", "),
       "Message": $("fubNote").value,
       page: "/net-sheet"
     };
@@ -740,18 +763,32 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
     state.unlocked = true;
     const first = name.split(/\s+/)[0];
     $("resultThanks").textContent = "Thank you, " + first + ". Your estimate is unlocked below.";
-    $("gatePanel").hidden = true;
-    $("resultPanel").hidden = false;
+    showScreen(3);
     if (!delivered) {
       const n = $("sendNote");
       n.textContent = "Your estimate is shown below. If you would like Jonathan to follow up directly, tap Text This Summary or call 310.861.4572.";
       n.classList.add("show");
     }
-    btn.disabled = false; btn.textContent = "Unlock My Net-Proceeds Estimate";
+    btn.disabled = false; btn.textContent = "See My Net-Proceeds Breakdown";
     render();
+    showScreen(3);
   });
 
-  $("editBtn").addEventListener("click", () => { document.querySelector(".main-wrap").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  function showScreen(n) {
+    [1, 2, 3].forEach((i) => { $("screen" + i).hidden = i !== n; });
+    state.screen = n;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  state.screen = 1;
+
+  $("toStep2Btn").addEventListener("click", () => {
+    // Already unlocked in this session: show updated results without re-submitting a duplicate lead.
+    showScreen(state.unlocked ? 3 : 2);
+    if (!state.unlocked) setTimeout(() => { try { $("leadName").focus({ preventScroll: true }); } catch (_) {} }, 300);
+  });
+  $("editFromStep2").addEventListener("click", () => showScreen(1));
+  $("editFromStep3").addEventListener("click", () => showScreen(1));
+  $("editBtn").addEventListener("click", () => showScreen(1));
 
   render();
 })();
