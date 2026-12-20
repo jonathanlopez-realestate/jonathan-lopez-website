@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seller Equity &amp; Net-Proceeds Calculator | Woodland Hills, Calabasas &amp; Encino | Jonathan Lopez</title>
+<meta name="description" content="Estimate your net walk-away proceeds before listing in Woodland Hills, Calabasas, or Encino. Instant mobile equity breakdown by Jonathan Lopez, CA DRE #02282844.">
+<link rel="canonical" href="https://jonathanlopezrealestate.com/net-sheet">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #17232a;
+    --night2: #203039;
+    --night-deep: #101a20;
+    --ivory: #f6f3ed;
+    --ivory-card: #fbf9f5;
+    --sand: #e6dfd2;
+    --white: #ffffff;
+    --gold: #b49461;
+    --gold-light: #d8c19b;
+    --gold-ink: #80643d;
+    --text: #29333a;
+    --muted: #58646a;
+    --rule: rgba(41, 51, 58, 0.14);
+    --serif: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+    --sans: "Jost", "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--text);
+    font: 400 16px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .staging-banner {
+    background: var(--night-deep);
+    color: var(--gold-light);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-bottom: 1px solid rgba(216, 193, 155, 0.2);
+  }
+
+  .site-header {
+    background: var(--night);
+    color: var(--ivory);
+    border-bottom: 1px solid rgba(216, 193, 155, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ivory);
+  }
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font: 400 18px/1 var(--serif);
+    letter-spacing: -0.04em;
+    flex-shrink: 0;
+  }
+  .brand-text strong {
+    display: block;
+    font: 500 14px/1.2 var(--sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .brand-text span {
+    display: block;
+    font: 300 11px/1.3 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .header-phone {
+    color: var(--ivory);
+    text-decoration: none;
+    font: 500 13px/1 var(--sans);
+    letter-spacing: 0.12em;
+    padding: 10px 16px;
+    border: 1px solid rgba(216, 193, 155, 0.4);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .header-phone:hover { background: rgba(216, 193, 155, 0.12); }
+
+  .hero {
+    background: linear-gradient(180deg, var(--night) 0%, var(--night2) 100%);
+    color: var(--ivory);
+    padding: 40px 20px 56px;
+    text-align: center;
+  }
+  .hero-inner { max-width: 760px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font: 400 clamp(30px, 5vw, 48px)/1.12 var(--serif);
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    color: var(--ivory);
+  }
+  .hero p {
+    margin: 0 auto;
+    max-width: 580px;
+    color: rgba(246, 243, 237, 0.8);
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  .main-wrap {
+    max-width: 1080px;
+    margin: -28px auto 64px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .main-wrap { grid-template-columns: 1fr; margin-top: -20px; }
+    .header-phone { display: none; }
+  }
+
+  .card {
+    background: var(--ivory-card);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 26px 24px;
+    box-shadow: 0 14px 36px rgba(23, 35, 42, 0.06);
+  }
+  .card-dark {
+    background: var(--night);
+    color: var(--ivory);
+    border: 1px solid rgba(216, 193, 155, 0.22);
+    box-shadow: 0 18px 44px rgba(16, 26, 32, 0.22);
+  }
+
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 10px;
+  }
+  .card-dark .step-pill { color: var(--gold-light); }
+  .card h2 {
+    font: 400 26px/1.2 var(--serif);
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .field-group { margin-bottom: 22px; }
+  .field-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .field-label {
+    font: 500 13px/1.3 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .card-dark .field-label { color: rgba(246, 243, 237, 0.85); }
+  .field-value-display {
+    font: 500 20px/1 var(--serif);
+    color: var(--night);
+  }
+
+  .pill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .pill-btn {
+    appearance: none;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font: 500 14px/1.2 var(--sans);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+  }
+  .pill-btn:hover { border-color: var(--gold); }
+  .pill-btn.active {
+    background: var(--night);
+    color: var(--ivory);
+    border-color: var(--night);
+    box-shadow: 0 6px 16px rgba(23, 35, 42, 0.16);
+  }
+
+  .num-input-wrap {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .num-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  input[type="text"].money-input,
+  input[type="text"].text-input,
+  input[type="tel"].text-input,
+  input[type="email"].text-input {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font: 400 16px/1.3 var(--sans);
+    color: var(--text);
+  }
+  input[type="text"].money-input { padding-left: 28px; font-weight: 500; }
+  .card-dark input.text-input {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(216, 193, 155, 0.28);
+    color: var(--ivory);
+  }
+  .card-dark input.text-input::placeholder { color: rgba(246, 243, 237, 0.45); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--sand);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--night);
+    border: 2px solid var(--gold-light);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .range-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .net-hero-box {
+    background: linear-gradient(135deg, rgba(180, 148, 97, 0.16), rgba(216, 193, 155, 0.06));
+    border: 1px solid rgba(216, 193, 155, 0.35);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .net-hero-label {
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .net-hero-amount {
+    font: 500 clamp(26px, 4vw, 34px)/1.15 var(--serif);
+    color: var(--ivory);
+    letter-spacing: -0.01em;
+  }
+  .net-hero-sub {
+    font-size: 13px;
+    color: rgba(246, 243, 237, 0.7);
+    margin-top: 6px;
+  }
+
+  .breakdown-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    border-top: 1px solid rgba(246, 243, 237, 0.14);
+  }
+  .breakdown-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(246, 243, 237, 0.1);
+    font-size: 14px;
+  }
+  .breakdown-list li span:first-child { color: rgba(246, 243, 237, 0.78); }
+  .breakdown-list li strong { font-weight: 500; color: var(--ivory); white-space: nowrap; }
+  .breakdown-list li.highlight strong { color: var(--gold-light); }
+
+  .divider {
+    height: 1px;
+    background: rgba(246, 243, 237, 0.16);
+    margin: 22px 0;
+  }
+
+  .lead-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .btn-primary {
+    width: 100%;
+    appearance: none;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 18px;
+    background: var(--gold);
+    color: var(--night-deep);
+    font: 600 14px/1.2 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.12s ease;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-primary:active { transform: scale(0.99); }
+
+  .btn-sms {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+    text-decoration: none;
+    border: 1px solid rgba(216, 193, 155, 0.5);
+    border-radius: 12px;
+    padding: 13px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ivory);
+    font: 500 13px/1.2 var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.18s ease;
+  }
+  .btn-sms:hover { background: rgba(216, 193, 155, 0.14); }
+
+  .status-box {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(180, 148, 97, 0.16);
+    border: 1px solid rgba(216, 193, 155, 0.4);
+    font-size: 13px;
+    color: var(--ivory);
+  }
+  .status-box.show { display: block; }
+
+  .disclaimer {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: rgba(246, 243, 237, 0.58);
+    margin-top: 14px;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding: 28px 20px 44px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .site-footer strong { color: var(--night); font-weight: 500; }
+  .site-footer a { color: var(--gold-ink); text-decoration: none; }
+
+  .gate-intro { color: rgba(246,243,237,0.8); font-size: 15px; font-weight: 300; margin: -6px 0 18px; }
+  .gate-field label { display:block; font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(246,243,237,0.75); margin-bottom: 7px; }
+  .consent-note { font-size: 11.5px; line-height: 1.5; color: rgba(246,243,237,0.62); margin: 2px 0 14px; }
+  .consent-note a { color: var(--gold-light); }
+  .result-thanks { font-size: 14px; color: var(--gold-light); margin: -6px 0 16px; }
+  [hidden] { display: none !important; }
+</style>
+<!-- begin deferred FUB Widget Tracker Code -->
+<script>
+function initFubPixel() {
+if (/[?&]preview=1\b/.test(location.search)) return !1;
+if (window.fubPixelIntialized) return !1;
+window.fubPixelIntialized = !0;
+(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function() {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"), (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i; e.parentNode.insertBefore(t,e);}) (window,"https://widgetbe.com/agent",document,"widgetTracker"); window.widgetTracker("create", "WT-EPCMDKOU"); window.widgetTracker("send", "pageview");
+}
+function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListener(e.type,initFubPixelOnEvent)}document.addEventListener("DOMContentLoaded",function(){setTimeout(initFubPixel,3500)}),document.addEventListener("scroll",initFubPixelOnEvent),document.addEventListener("mousemove",initFubPixelOnEvent),document.addEventListener("touchstart",initFubPixelOnEvent);
+</script>
+<!-- end deferred FUB Widget Tracker Code -->
+</head>
+<body>
+  <div class="staging-banner" id="previewBanner" hidden>Preview Mode (?preview=1) &bull; No Lead Is Sent</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Jonathan Lopez Real Estate">
+        <span class="brand-mark">JL</span>
+        <span class="brand-text">
+          <strong>Jonathan Lopez</strong>
+          <span>Woodland Hills &bull; Calabasas &bull; Encino</span>
+        </span>
+      </a>
+      <a class="header-phone" href="tel:+13108614572">310.861.4572</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="eyebrow">Homeowner Equity &amp; Net Sheet Estimator</span>
+      <h1>What Would You Actually Walk Away With?</h1>
+      <p>Run a 30-second net-proceeds estimate for your Woodland Hills, Calabasas, or Encino home—then request a custom closed-comp breakdown or text your summary in one tap.</p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <!-- STEP 1: INPUTS -->
+    <section class="card" aria-label="Step 1 Home Details">
+      <div class="step-pill">Step 1 of 3 &bull; Your Property</div>
+      <h2>Enter Your Estimate</h2>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <span class="field-label">Neighborhood</span>
+        </div>
+        <div class="pill-grid" id="neighborhoodPills" role="radiogroup" aria-label="Neighborhood">
+          <button type="button" class="pill-btn active" data-value="Woodland Hills">Woodland Hills</button>
+          <button type="button" class="pill-btn" data-value="Calabasas">Calabasas</button>
+          <button type="button" class="pill-btn" data-value="Encino">Encino</button>
+          <button type="button" class="pill-btn" data-value="Other Valley">Other Valley</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <label class="field-label" for="homeValueInput">Estimated Home Value</label>
+          <span class="field-value-display" id="homeValueLabel">$1,850,000</span>
+        </div>
+        <div class="num-input-wrap">
+          <span class="num-prefix">$</span>
+          <input type="text" inputmode="numeric" id="homeValueInput" class="money-input" value="1,850,000" aria-label="Estimated Home Value">
+        </div>
+        <input type="range" id="homeValueSlider" min="800000" max="5500000" step="25000" value="1850000">
+        <div class="range-scale"><span>$800K</span><span>$2.0M</span><span>$3.5M</span><span>$5.5M+</span></div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <label class="field-label" for="mortgageInput">Remaining Mortgage Balance</label>
+          <span class="field-value-display" id="mortgageLabel">$650,000</span>
+        </div>
+        <div class="num-input-wrap">
+          <span class="num-prefix">$</span>
+          <input type="text" inputmode="numeric" id="mortgageInput" class="money-input" value="650,000" aria-label="Remaining Mortgage Balance">
+        </div>
+        <input type="range" id="mortgageSlider" min="0" max="4500000" step="25000" value="650000">
+        <div class="range-scale"><span>$0 (Free &amp; Clear)</span><span>$1.5M</span><span>$3.0M</span><span>$4.5M</span></div>
+      </div>
+
+      <div class="field-group" style="margin-bottom: 0;">
+        <div class="field-label-row">
+          <span class="field-label">Estimated Selling Timeline</span>
+        </div>
+        <div class="pill-grid" id="timelinePills" role="radiogroup" aria-label="Selling Timeline">
+          <button type="button" class="pill-btn active" data-value="0-3 months">0–3 Months</button>
+          <button type="button" class="pill-btn" data-value="3-6 months">3–6 Months</button>
+          <button type="button" class="pill-btn" data-value="6-12 months">6–12 Months</button>
+          <button type="button" class="pill-btn" data-value="Just exploring">Just Exploring</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: LEAD GATE (required to unlock) + STEP 3: UNLOCKED RESULT -->
+    <section class="card card-dark" aria-label="Step 2 unlock your estimate and Step 3 your net proceeds">
+      <div id="gatePanel">
+        <div class="step-pill">Step 2 of 3 &bull; Unlock Your Estimate</div>
+        <h2>Where Should We Send Your Net-Proceeds Estimate?</h2>
+        <p class="gate-intro">Enter your name, email, and mobile phone to unlock your itemized net walk-away range for your <span id="gateArea">Woodland Hills</span> home. Jonathan can then prepare a custom closed-comp net sheet for you.</p>
+
+        <form id="leadForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="text" name="City" id="fubCity" value="Woodland Hills" readonly tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">
+          <input type="text" name="src" id="fubSrc" value="SFV_Net_Calc" readonly tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">
+          <textarea name="Message" id="fubNote" readonly tabindex="-1" aria-hidden="true" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0">Source: SFV_Net_Calc | Neighborhood: Woodland Hills | Timeline: 0-3 months | Tags: SFV_Net_Calc, Woodland Hills, SFV_Net_Calc</textarea>
+          <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+
+          <div class="lead-grid">
+            <div class="gate-field"><label for="leadName">Full Name *</label><input type="text" id="leadName" name="Full Name" class="text-input" placeholder="Full Name" autocomplete="name" required></div>
+            <div class="gate-field"><label for="leadEmail">Email *</label><input type="email" id="leadEmail" name="Email Address" class="text-input" placeholder="Email Address" autocomplete="email" required></div>
+            <div class="gate-field"><label for="leadPhone">Mobile Phone *</label><input type="tel" id="leadPhone" name="Phone" class="text-input" placeholder="Mobile Phone (e.g. 818-555-0199)" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+          <p class="consent-note">By unlocking your estimate, you agree Jonathan Lopez may contact you by phone, text, or email about your home's value. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-policy">Privacy Policy</a>.</p>
+          <button type="submit" class="btn-primary" id="submitBtn">Unlock My Net-Proceeds Estimate</button>
+        </form>
+        <div class="status-box" id="statusBox" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div id="resultPanel" hidden>
+        <div class="step-pill">Step 3 of 3 &bull; Your Instant Net Breakdown</div>
+        <h2>Your Estimated Proceeds</h2>
+        <p class="result-thanks" id="resultThanks">Thank you. Your estimate is unlocked below.</p>
+
+        <div class="net-hero-box">
+          <div class="net-hero-label">Estimated Net Walk-Away Range</div>
+          <div class="net-hero-amount" id="netRangeDisplay"></div>
+          <div class="net-hero-sub" id="netAreaSub"></div>
+        </div>
+
+        <ul class="breakdown-list">
+          <li class="highlight"><span>Estimated Gross Equity</span><strong id="grossEquityDisplay"></strong></li>
+          <li><span>Est. CA Escrow, Title &amp; County Transfer (~0.85%)</span><strong id="closingCostDisplay"></strong></li>
+          <li><span>Illustrative Negotiable Brokerage Range (4.0%&ndash;5.0%)*</span><strong id="brokerageDisplay"></strong></li>
+          <li><span>Prep, Staging &amp; Credit Buffer (~0.25%&ndash;0.50%)</span><strong id="prepDisplay"></strong></li>
+        </ul>
+
+        <a class="btn-sms" id="smsHandoffBtn" href="sms:+13108614572">
+          <span>Text This Summary to Jonathan (310.861.4572)</span>
+        </a>
+        <button type="button" class="btn-sms" id="editBtn" style="cursor:pointer;width:100%;font-family:var(--sans);"><span>Adjust My Numbers</span></button>
+        <div class="status-box" id="sendNote" role="status" aria-live="polite"></div>
+      </div>
+
+      <p class="disclaimer">
+        *Illustrative estimate only&mdash;not tax, legal, appraisal, or brokerage advice. Real estate commissions are not set by law and are fully negotiable. Actual escrow, title, property tax prorations, payoff fees, and net proceeds vary by property and transaction terms.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Jonathan Lopez</strong> &bull; CA DRE #02282844 &bull; Jim Sandoval Group / Park Regency Realty &bull; Direct: <a href="tel:+13108614572">310.861.4572</a><br>
+    Serving homeowners across Woodland Hills, Calabasas, and Encino.
+  </footer>
+
+<script>
+(function () {
+  // Lead delivery = same path as every live jonathanlopezrealestate.com form:
+  // (1) Follow Up Boss widget pixel (WT-EPCMDKOU) reads the native #leadForm submit event fields
+  // (2) Web3Forms JSON POST backup/reconciliation copy to jonathanlopez.agent inbox
+  const CONFIG = {
+    web3formsEndpoint: "https://api.web3forms.com/submit",
+    web3formsKey: "1e05f524-7137-4686-aa6b-d3e659f76eb2",
+    agentPhoneE164: "+13108614572",
+    defaultSrc: "SFV_Net_Calc"
+  };
+  const PREVIEW = /[?&]preview=1\b/.test(location.search);
+  const ALLOWED_SRC = ["IG_Trial_Numeric", "IG_Feed", "FB_Reel"];
+
+  function readSrc() {
+    const raw = new URLSearchParams(location.search).get("src") || "";
+    const hit = ALLOWED_SRC.find((a) => a.toLowerCase() === raw.trim().toLowerCase());
+    return hit || CONFIG.defaultSrc;
+  }
+  const srcTag = readSrc();
+
+  const state = { neighborhood: "Woodland Hills", homeValue: 1850000, mortgage: 650000, timeline: "0-3 months", unlocked: false };
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const parseMoney = (s) => Math.max(0, parseInt(String(s).replace(/[^0-9]/g, ""), 10) || 0);
+
+  if (PREVIEW) $("previewBanner").hidden = false;
+  $("fubSrc").value = srcTag;
+
+  function compute() {
+    const val = Math.max(0, state.homeValue);
+    const mort = Math.min(val, Math.max(0, state.mortgage));
+    const grossEquity = Math.max(0, val - mort);
+    const closingEst = Math.round(val * 0.0085);
+    const brokerLow = Math.round(val * 0.04);
+    const brokerHigh = Math.round(val * 0.05);
+    const prepLow = Math.round(val * 0.0025);
+    const prepHigh = Math.round(val * 0.005);
+    const netLow = Math.max(0, grossEquity - closingEst - brokerHigh - prepHigh);
+    const netHigh = Math.max(0, grossEquity - closingEst - brokerLow - prepLow);
+    return { val, mort, grossEquity, closingEst, brokerLow, brokerHigh, prepLow, prepHigh, netLow, netHigh };
+  }
+
+  function buildMessage(includeNumbers) {
+    const r = compute();
+    const parts = ["Source: " + srcTag, "Neighborhood: " + state.neighborhood];
+    if (includeNumbers) parts.push("Est. Value: " + fmt(r.val), "Mortgage: " + fmt(r.mort), "Est. Net: " + fmt(r.netLow) + " - " + fmt(r.netHigh));
+    parts.push("Timeline: " + state.timeline, "Tags: " + srcTag + ", " + state.neighborhood + ", SFV_Net_Calc");
+    return parts.join(" | ");
+  }
+
+  function render() {
+    const r = compute();
+    $("homeValueLabel").textContent = fmt(state.homeValue);
+    $("mortgageLabel").textContent = fmt(state.mortgage);
+    $("gateArea").textContent = state.neighborhood;
+    $("fubCity").value = state.neighborhood;
+    $("fubSrc").value = srcTag;
+    // Before unlock, the off-screen Message carries NO net-proceeds numbers.
+    $("fubNote").value = buildMessage(state.unlocked);
+
+    if (!state.unlocked) return;
+    $("grossEquityDisplay").textContent = fmt(r.grossEquity);
+    $("closingCostDisplay").textContent = "-" + fmt(r.closingEst);
+    $("brokerageDisplay").textContent = "-" + fmt(r.brokerLow) + " to -" + fmt(r.brokerHigh);
+    $("prepDisplay").textContent = "-" + fmt(r.prepLow) + " to -" + fmt(r.prepHigh);
+    $("netRangeDisplay").innerHTML = fmt(r.netLow) + ' <span style="font-family:var(--sans);font-size:0.65em;font-weight:400;color:var(--gold-light);margin:0 4px;">to</span> ' + fmt(r.netHigh);
+    $("netAreaSub").textContent = state.neighborhood + " \u2022 Timeline: " + state.timeline;
+
+    const smsBody = [
+      "Hi Jonathan, I just ran your Seller Net-Proceeds Calculator:",
+      "- Area: " + state.neighborhood,
+      "- Est. Value: " + fmt(r.val),
+      "- Mortgage: " + fmt(r.mort),
+      "- Est. Net Range: " + fmt(r.netLow) + " - " + fmt(r.netHigh),
+      "- Timeline: " + state.timeline,
+      "Can you send me a custom closed-comp net sheet?"
+    ].join("\n");
+    $("smsHandoffBtn").href = "sms:" + CONFIG.agentPhoneE164 + "?&body=" + encodeURIComponent(smsBody);
+  }
+
+  function bindPills(containerId, key) {
+    const container = $(containerId);
+    container.querySelectorAll(".pill-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        container.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state[key] = btn.dataset.value;
+        render();
+      });
+    });
+  }
+  bindPills("neighborhoodPills", "neighborhood");
+  bindPills("timelinePills", "timeline");
+
+  function bindMoney(inputId, sliderId, key, min, max) {
+    $(sliderId).addEventListener("input", (e) => { state[key] = parseInt(e.target.value, 10); $(inputId).value = state[key].toLocaleString("en-US"); render(); });
+    $(inputId).addEventListener("input", (e) => { const n = parseMoney(e.target.value); state[key] = n; $(sliderId).value = Math.min(max, Math.max(min, n)); render(); });
+    $(inputId).addEventListener("blur", (e) => { e.target.value = state[key].toLocaleString("en-US"); });
+  }
+  bindMoney("homeValueInput", "homeValueSlider", "homeValue", 800000, 5500000);
+  bindMoney("mortgageInput", "mortgageSlider", "mortgage", 0, 4500000);
+
+  function showError(msg) { const b = $("statusBox"); b.textContent = msg; b.classList.add("show"); }
+
+  const form = $("leadForm");
+  let pixelForwarded = false;
+
+  form.addEventListener("submit", async (e) => {
+    if (pixelForwarded) { pixelForwarded = false; return; } // let the forwarded native submit reach the FUB pixel
+    e.preventDefault();
+    if (state.unlocked) return;
+
+    const name = $("leadName").value.trim();
+    const email = $("leadEmail").value.trim();
+    const phone = $("leadPhone").value.trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+    $("statusBox").classList.remove("show");
+
+    if ($("botcheck").checked) return;
+    if (!name || name.length < 2) return showError("Please enter your full name to unlock your estimate.");
+    if (!email || !$("leadEmail").checkValidity()) return showError("Please enter a valid email address to unlock your estimate.");
+    if (phoneDigits.length < 10) return showError("Please enter a valid mobile phone number (at least 10 digits) to unlock your estimate.");
+
+    const btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "Unlocking...";
+
+    $("fubCity").value = state.neighborhood;
+    $("fubSrc").value = srcTag;
+    $("fubNote").value = buildMessage(true);
+
+    try { if (typeof window.initFubPixel === "function") window.initFubPixel(); } catch (_) {}
+    if (PREVIEW) {
+      window.__previewFubFields = { "Full Name": name, "Email Address": email, "Phone": phone, City: state.neighborhood, src: srcTag, Message: $("fubNote").value };
+    } else {
+      pixelForwarded = true;
+      try { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); } catch (_) { pixelForwarded = false; }
+    }
+
+    const payload = {
+      access_key: CONFIG.web3formsKey,
+      from_name: "Jonathan Lopez Real Estate Website",
+      subject: "Seller Net Calculator - " + state.neighborhood + " (" + srcTag + ")",
+      "Full Name": name,
+      "Phone": phone,
+      "Email Address": email,
+      "City": state.neighborhood,
+      "src": srcTag,
+      "Tags": [srcTag, state.neighborhood, "SFV_Net_Calc"].join(", "),
+      "Message": $("fubNote").value,
+      page: "/net-sheet"
+    };
+    let delivered = true;
+    if (PREVIEW) {
+      window.__previewWeb3FormsPayload = payload;
+      console.log("[preview] skipped Web3Forms send and FUB pixel submit");
+    } else {
+      try {
+        const res = await fetch(CONFIG.web3formsEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+        const j = await res.json().catch(() => ({}));
+        delivered = res.ok && j.success !== false;
+      } catch (_) { delivered = false; }
+    }
+
+    state.unlocked = true;
+    const first = name.split(/\s+/)[0];
+    $("resultThanks").textContent = "Thank you, " + first + ". Your estimate is unlocked below.";
+    $("gatePanel").hidden = true;
+    $("resultPanel").hidden = false;
+    if (!delivered) {
+      const n = $("sendNote");
+      n.textContent = "Your estimate is shown below. If you would like Jonathan to follow up directly, tap Text This Summary or call 310.861.4572.";
+      n.classList.add("show");
+    }
+    btn.disabled = false; btn.textContent = "Unlock My Net-Proceeds Estimate";
+    render();
+  });
+
+  $("editBtn").addEventListener("click", () => { document.querySelector(".main-wrap").scrollIntoView({ behavior: "smooth", block: "start" }); });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
