@@ -575,7 +575,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
         <ul class="breakdown-list">
           <li class="highlight"><span>Estimated Gross Equity</span><strong id="grossEquityDisplay"></strong></li>
           <li><span>Est. CA Escrow, Title &amp; County Transfer (~0.85%)</span><strong id="closingCostDisplay"></strong></li>
-          <li><span>Illustrative Negotiable Brokerage Range (4.0%&ndash;5.0%)*</span><strong id="brokerageDisplay"></strong></li>
+          <li><span>Illustrative Combined Brokerage (5.0%&ndash;6.0% total &mdash; listing &amp; buyer sides, negotiable)*</span><strong id="brokerageDisplay"></strong></li>
           <li><span>Prep, Staging &amp; Credit Buffer (~0.25%&ndash;0.50%)</span><strong id="prepDisplay"></strong></li>
         </ul>
 
@@ -587,7 +587,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
       </div>
 
       <p class="disclaimer">
-        *Illustrative estimate only&mdash;not tax, legal, appraisal, or brokerage advice. Real estate commissions are not set by law and are fully negotiable. Actual escrow, title, property tax prorations, payoff fees, and net proceeds vary by property and transaction terms.
+        *Illustrative estimate only&mdash;not tax, legal, appraisal, or brokerage advice. Real estate commissions are not set by law and are fully negotiable; the 5.0%&ndash;6.0% illustrative range reflects combined listing-side and buyer-side compensation. Actual escrow, title, property tax prorations, payoff fees, and net proceeds vary by property and transaction terms.
       </p>
     </section>
   </main>
@@ -631,8 +631,8 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
     const mort = Math.min(val, Math.max(0, state.mortgage));
     const grossEquity = Math.max(0, val - mort);
     const closingEst = Math.round(val * 0.0085);
-    const brokerLow = Math.round(val * 0.04);
-    const brokerHigh = Math.round(val * 0.05);
+    const brokerLow = Math.round(val * 0.05);
+    const brokerHigh = Math.round(val * 0.06);
     const prepLow = Math.round(val * 0.0025);
     const prepHigh = Math.round(val * 0.005);
     const netLow = Math.max(0, grossEquity - closingEst - brokerHigh - prepHigh);
