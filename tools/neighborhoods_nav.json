@@ -4,6 +4,7 @@
   "neighborhoods": [
     {"label": "Walnut Acres", "url": "/neighborhoods/walnut-acres"},
     {"label": "Kingswood", "url": "/neighborhoods/kingswood"},
-    {"label": "Warner Center Condos", "url": "/neighborhoods/warner-center-condos"}
+    {"label": "Warner Center Condos", "url": "/neighborhoods/warner-center-condos"},
+    {"label": "Corbin Palms", "url": "/neighborhoods/corbin-palms"}
   ]
 }
