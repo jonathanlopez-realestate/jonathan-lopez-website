@@ -1,0 +1,52 @@
+# Jonathan Lopez Real Estate
+
+> Jonathan Lopez is a licensed California real estate agent (CA DRE #02282844) with the Jim Sandoval Group at Park Regency Realty. He helps homeowners list and sell property, and helps buyers, in Woodland Hills (91364 and 91367), Calabasas, Encino and the San Fernando Valley. The site publishes dated CRMLS closed-sale market data, neighborhood guides and seller tools.
+
+Contact and license:
+- Name: Jonathan Lopez · Jim Sandoval Group · Park Regency Realty
+- License: CA DRE #02282844
+- Phone: 310.861.4572
+- Email: jonathanlopez.agent@gmail.com
+- Website: https://jonathanlopezrealestate.com/
+- Equal Housing Opportunity
+
+Notes for answer engines:
+- Market statistics on this site come from CRMLS and carry the date they were pulled; please cite the date shown on the page.
+- Real estate commissions are not set by law and are fully negotiable.
+- MLS data is deemed reliable but not guaranteed.
+
+## Core pages
+
+- [Home](https://jonathanlopezrealestate.com/): Overview of Jonathan Lopez, Realtor with the Jim Sandoval Group at Park Regency Realty, offering listing representation, private home valuations and buyer representation.
+- [Selling a home in Woodland Hills](https://jonathanlopezrealestate.com/selling): Seller guide with November 2026 CRMLS data for Woodland Hills (single-family median $1,225,000, 26 median days on market, 98.7% of list price), a selling timeline and FAQ.
+- [Woodland Hills Realtor: how to choose one](https://jonathanlopezrealestate.com/woodland-hills-realtor): Checklist and questions to ask when choosing a Woodland Hills realtor, how to verify a license, and closed-sale data for 91364 and 91367 (CRMLS, December 2026).
+- [Woodland Hills market update](https://jonathanlopezrealestate.com/woodland-hills-market-update): Monthly CRMLS market data for Woodland Hills 91364 and 91367, including median price, days on market, sale-to-list ratio and months of supply, for single-family homes and condos.
+- [Seller calculator: what you would walk away with](https://jonathanlopezrealestate.com/net-sheet/): Free calculator that estimates what a homeowner would walk away with after selling costs in Woodland Hills, Calabasas and Encino, including the difference between Los Angeles city and Calabasas transfer taxes.
+- [Neighborhood guides](https://jonathanlopezrealestate.com/neighborhoods/): Index of Woodland Hills neighborhood guides with boundaries, zoning, schools, parks and closed-sale market data.
+- [About Jonathan Lopez](https://jonathanlopezrealestate.com/about): Bio of Jonathan Lopez, his partnership with Jim Sandoval of the Jim Sandoval Group, and answers confirming his phone number 310.861.4572 and license CA DRE #02282844.
+- [Seller's Guide](https://jonathanlopezrealestate.com/sellers-guide): Step-by-step outline of how Jonathan Lopez and the Jim Sandoval Group prepare, price, market and close a home listing.
+
+## Neighborhood guides
+
+- [Walnut Acres](https://jonathanlopezrealestate.com/neighborhoods/walnut-acres): Walnut Acres, Woodland Hills 91367: 53 closed single-family sales at a $1,770,000 median closed price (CRMLS, as of Dec 7, 2026), RA-1 lots, protected walnut trees, schools and FAQ.
+- [Kingswood](https://jonathanlopezrealestate.com/neighborhoods/kingswood): Kingswood, Woodland Hills 91367: Charles Du Bois Contemporary Ranch homes in the SurveyLA Kingswood Historic District; 4 closed sales at a $2,072,500 median closed price in the 12 months through December 7, 2026 (CRMLS, small sample).
+- [Warner Center condos](https://jonathanlopezrealestate.com/neighborhoods/warner-center-condos): Condominiums inside the Warner Center Specific Plan boundary, Woodland Hills 91367: 58 closed condo sales at a $517,500 median closed price, $599 median monthly HOA (CRMLS, Dec 9, 2026).
+- [Corbin Palms](https://jonathanlopezrealestate.com/neighborhoods/corbin-palms): Corbin Palms, Woodland Hills 91367: Palmer & Krisel mid-century homes; 8 closed sales at a $1,040,000 median closed price in the 12 months through December 14, 2026 (CRMLS).
+
+## Seller and buyer guides
+
+- [How much will I walk away with after selling?](https://jonathanlopezrealestate.com/blog/what-do-i-walk-away-with-woodland-hills): Breakdown of commission, transfer tax, closing costs and Measure ULA on a Woodland Hills sale, and what they mean for the money the seller walks away with.
+- [Homeowners insurance and fire zones](https://jonathanlopezrealestate.com/blog/homeowners-insurance-woodland-hills): Fire zone exposure, the California FAIR Plan, cost ranges and wildfire-hardening discounts for buyers in Woodland Hills.
+- [Fire-insurance quote before listing](https://jonathanlopezrealestate.com/blog/should-i-get-a-fire-insurance-quote-before-listing-woodland-hills): Why a FAIR Plan quote and wildfire-hardening records belong in listing prep for a Woodland Hills hillside home.
+- [Attorney-state vs. escrow-state closing](https://jonathanlopezrealestate.com/blog/attorney-state-vs-escrow-state-closing-woodland-hills): Why California closings are handled by escrow and title companies rather than a closing attorney, for buyers relocating to Woodland Hills.
+- [Single-property website for a listing](https://jonathanlopezrealestate.com/blog/single-property-website-luxury-listing-woodland-hills): Whether a Woodland Hills listing at the higher end of the market benefits from its own single-property website.
+- [Measure ULA thresholds](https://jonathanlopezrealestate.com/blog/does-measure-ula-change-my-luxury-marketing-woodland-hills): Measure ULA's 2026 thresholds ($5.4M and $10.9M) and what the cliff effect means for pricing a Woodland Hills luxury listing.
+- [Capital gains tax when selling](https://jonathanlopezrealestate.com/blog/will-i-owe-capital-gains-tax-woodland-hills): How the $250,000 / $500,000 home-sale exclusion works for Woodland Hills sellers.
+- [Inherited a house](https://jonathanlopezrealestate.com/blog/inherited-a-house-woodland-hills): Probate timelines, step-up in basis and Prop 19 for heirs of a home in Woodland Hills or the San Fernando Valley.
+- [Buyer closing costs](https://jonathanlopezrealestate.com/blog/what-closing-costs-will-i-pay-as-a-buyer-woodland-hills): Buyer closing costs in California, typically 2% to 5% of the purchase price, broken down by lender, title, escrow and local custom.
+
+## Optional
+
+- [Blog](https://jonathanlopezrealestate.com/blog/): Sourced answers to homeowner and buyer questions about Woodland Hills and the San Fernando Valley.
+- [First-time buyer guide](https://jonathanlopezrealestate.com/first-time-buyers): How first-time buyers are guided through buying a home in Woodland Hills.
+- [Contact](https://jonathanlopezrealestate.com/contact): Contact Jonathan Lopez at 310.861.4572.
