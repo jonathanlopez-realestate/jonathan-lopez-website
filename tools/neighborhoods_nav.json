@@ -6,6 +6,7 @@
     {"label": "Kingswood", "url": "/neighborhoods/kingswood"},
     {"label": "Warner Center Condos", "url": "/neighborhoods/warner-center-condos"},
     {"label": "Corbin Palms", "url": "/neighborhoods/corbin-palms"},
-    {"label": "South of Ventura Boulevard", "url": "/neighborhoods/south-of-ventura-boulevard"}
+    {"label": "South of Ventura Boulevard", "url": "/neighborhoods/south-of-ventura-boulevard"},
+    {"label": "Girard Tract", "url": "/neighborhoods/girard-tract"}
   ]
 }
