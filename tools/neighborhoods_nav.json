@@ -1,13 +1,41 @@
 {
   "_comment": "Published neighborhood pages shown in the site menus (hamburger dropdown on inner pages and blog posts, full-screen menu on the homepage/ask/street-report). Add a new published page here, then run: python3 tools/update_neighborhood_nav.py . Use clean extensionless URLs only.",
-  "hub": {"label": "Neighborhoods", "url": "/neighborhoods/"},
+  "hub": {
+    "label": "Neighborhoods",
+    "url": "/neighborhoods/"
+  },
   "neighborhoods": [
-    {"label": "Walnut Acres", "url": "/neighborhoods/walnut-acres"},
-    {"label": "Kingswood", "url": "/neighborhoods/kingswood"},
-    {"label": "Warner Center Condos", "url": "/neighborhoods/warner-center-condos"},
-    {"label": "Corbin Palms", "url": "/neighborhoods/corbin-palms"},
-    {"label": "South of Ventura Boulevard", "url": "/neighborhoods/south-of-ventura-boulevard"},
-    {"label": "Girard Tract", "url": "/neighborhoods/girard-tract"},
-    {"label": "Calabasas Park Estates", "url": "/neighborhoods/calabasas-park-estates"}
+    {
+      "label": "Walnut Acres",
+      "url": "/neighborhoods/walnut-acres"
+    },
+    {
+      "label": "Kingswood",
+      "url": "/neighborhoods/kingswood"
+    },
+    {
+      "label": "Warner Center Condos",
+      "url": "/neighborhoods/warner-center-condos"
+    },
+    {
+      "label": "Corbin Palms",
+      "url": "/neighborhoods/corbin-palms"
+    },
+    {
+      "label": "South of Ventura Boulevard",
+      "url": "/neighborhoods/south-of-ventura-boulevard"
+    },
+    {
+      "label": "Girard Tract",
+      "url": "/neighborhoods/girard-tract"
+    },
+    {
+      "label": "Calabasas Park Estates",
+      "url": "/neighborhoods/calabasas-park-estates"
+    },
+    {
+      "label": "Encino South of the Boulevard",
+      "url": "/neighborhoods/encino-south-of-the-boulevard"
+    }
   ]
 }
