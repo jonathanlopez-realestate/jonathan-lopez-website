@@ -1071,7 +1071,7 @@ section.jl-approved-bio{padding:36px 0 8px}
   var yr=$("#yr"); if(yr) yr.textContent=new Date().getFullYear();
 
   /* ---------- Hero fly-in video ----------
-     Plays once (muted, inline). From ~1s in, the copy fades up and the shade deepens with the video (full by ~6.5s).
+     Plays once (muted, inline). Copy fades up right away (~0.1s in) and is fully legible by ~1.8s.
      On 'ended' the final frame (hero-flyin-end.jpg) crossfades in over 0.6s and drifts 1.0 -> 1.05.
      Reduced motion, Data Saver, autoplay blocked or a load error: end frame + copy shown right away. */
   (function(){
@@ -1100,18 +1100,17 @@ section.jl-approved-bio{padding:36px 0 8px}
     if(poster)v.setAttribute("poster",poster);
     v.src=mobile?v.getAttribute("data-src-mobile"):v.getAttribute("data-src-desktop");
     v.addEventListener("error",fallback);
-    // Copy starts ~1s into the fly-in and fades up line by line; the shade behind it deepens with it.
-    // Fully legible by ~6.5s (video is ~10s). Driven by currentTime so it tracks the video exactly.
+    // Copy starts immediately (~0.1s) and fades up line by line; fully legible by ~1.8s.
     var parts=$$(".hero .fade"),cue=$(".hero .scroll-cue"),raf=0;
-    var spans=[[1.0,4.2],[1.7,5.2],[2.4,6.0],[3.0,6.5]];
+    var spans=[[0.1,0.9],[0.25,1.15],[0.45,1.45],[0.65,1.75]];
     function ss(a,b,t){var x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
     function frame(){
       raf=0;if(textShown||settled)return;
       var t=v.currentTime||0;
-      h.style.setProperty("--hs",(0.4+0.6*ss(0.3,6.5,t)).toFixed(3));
+      h.style.setProperty("--hs",(0.4+0.6*ss(0.05,1.5,t)).toFixed(3));
       parts.forEach(function(el,i){var sp=spans[Math.min(i,spans.length-1)];el.style.setProperty("--f",ss(sp[0],sp[1],t).toFixed(3))});
-      if(cue)cue.style.setProperty("--f",ss(5,7,t).toFixed(3));
-      if(t>=6.6){showText();return}
+      if(cue)cue.style.setProperty("--f",ss(1.2,2.0,t).toFixed(3));
+      if(t>=1.85){showText();return}
       raf=requestAnimationFrame(frame);
     }
     function startScrub(){if(textShown||settled)return;h.classList.add("is-scrub");if(!raf)raf=requestAnimationFrame(frame)}
@@ -1129,7 +1128,7 @@ section.jl-approved-bio{padding:36px 0 8px}
     });
     v.addEventListener("playing",function(){clearTimeout(guard)},{once:true});
     // If nothing has started playing within 4s (blocked or very slow), show the end frame + copy
-    guard=setTimeout(function(){if(v.paused||v.currentTime===0)fallback()},4000);
+    guard=setTimeout(function(){if(v.paused||v.currentTime===0)fallback()},1500);
     var p=v.play();
     if(p&&typeof p.catch==="function")p.catch(fallback);
   })();
