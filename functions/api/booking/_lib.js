@@ -30,13 +30,18 @@ export function turnstileUrl(env) {
   return env.TURNSTILE_VERIFY_URL || "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 }
 
-export function configured(env) {
-  return !!(env.CALENDLY_TOKEN && env.CALENDLY_EVENT_TYPE_URI && env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY);
-}
+// Public scheduling page. Used when CALENDLY_SCHEDULING_URL is not set, so "Pick a time" still opens Calendly.
+export const DEFAULT_SCHEDULING_URL = "https://calendly.com/jonathanlopezrealestate/15-minute-call";
 
 export function schedulingUrl(env) {
-  const u = String(env.CALENDLY_SCHEDULING_URL || "").trim();
-  return /^https:\/\/calendly\.com\//i.test(u) ? u : "";
+  const u = String((env && env.CALENDLY_SCHEDULING_URL) || "").trim();
+  return /^https:\/\/calendly\.com\//i.test(u) ? u : DEFAULT_SCHEDULING_URL;
+}
+
+// Branded booking needs a token and Turnstile. The event type URI is optional:
+// when it is missing, the server looks it up from CALENDLY_SCHEDULING_URL.
+export function configured(env) {
+  return !!(env.CALENDLY_TOKEN && env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY && (String(env.CALENDLY_EVENT_TYPE_URI || "").trim() || schedulingUrl(env)));
 }
 
 // Same-origin check: browser POSTs send Origin; fall back to Referer. Missing both is rejected.
@@ -167,14 +172,14 @@ export async function calendlyFetch(env, path, init = {}, timeoutMs = 8000) {
 }
 
 // Available start times (epoch ms) from Calendly for [fromMs, toMs), split into <= 31 day windows.
-export async function fetchAvailable(env, fromMs, toMs) {
+export async function fetchAvailable(env, fromMs, toMs, eventType) {
   const out = [];
   const MAX = 31 * 24 * 3600 * 1000 - 60000;
   let a = fromMs;
   while (a < toMs) {
     const b = Math.min(toMs, a + MAX);
     const q = new URLSearchParams({
-      event_type: env.CALENDLY_EVENT_TYPE_URI,
+      event_type: eventType || env.CALENDLY_EVENT_TYPE_URI,
       start_time: new Date(a).toISOString(),
       end_time: new Date(b).toISOString()
     });
@@ -238,3 +243,77 @@ export async function idemPut(id, value) {
   } catch (e) {}
 }
 export const inflight = new Map();
+
+// ---- event type lookup ----
+// GET /users/me needs users:read. GET /event_types needs event_types:read.
+const EVENT_TYPE_TTL_MS = 6 * 60 * 60 * 1000;
+let eventTypeMem = { key: "", uri: "", at: 0 };
+
+function normSched(u) {
+  try {
+    const x = new URL(String(u || ""));
+    return (x.origin + x.pathname).replace(/\/+$/, "").toLowerCase();
+  } catch (e) {
+    return String(u || "").split("?")[0].replace(/\/+$/, "").toLowerCase();
+  }
+}
+
+async function eventTypeCacheGet(key) {
+  if (eventTypeMem.uri && eventTypeMem.key === key && Date.now() - eventTypeMem.at < EVENT_TYPE_TTL_MS) return eventTypeMem.uri;
+  try {
+    const hit = await caches.default.match(new Request("https://booking-event-type.invalid/" + encodeURIComponent(key)));
+    if (hit) {
+      const j = await hit.json();
+      if (j && j.uri) {
+        eventTypeMem = { key, uri: j.uri, at: Date.now() };
+        return j.uri;
+      }
+    }
+  } catch (e) {}
+  return "";
+}
+
+async function eventTypeCachePut(key, uri) {
+  eventTypeMem = { key, uri, at: Date.now() };
+  try {
+    await caches.default.put(
+      new Request("https://booking-event-type.invalid/" + encodeURIComponent(key)),
+      new Response(JSON.stringify({ uri }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=21600" } })
+    );
+  } catch (e) {}
+}
+
+// Returns { ok, uri, status }. Uses CALENDLY_EVENT_TYPE_URI when set.
+// Otherwise finds the event whose scheduling_url matches CALENDLY_SCHEDULING_URL.
+export async function resolveEventType(env) {
+  const explicit = String(env.CALENDLY_EVENT_TYPE_URI || "").trim();
+  if (explicit) return { ok: true, uri: explicit };
+  const want = normSched(schedulingUrl(env));
+  if (!env.CALENDLY_TOKEN || !want) return { ok: false, status: 0 };
+  const cached = await eventTypeCacheGet(want);
+  if (cached) return { ok: true, uri: cached };
+
+  const me = await calendlyFetch(env, "/users/me", { method: "GET" });
+  if (me.status !== 200 || !me.body || !me.body.resource || !me.body.resource.uri) {
+    return { ok: false, status: me.status };
+  }
+  const user = me.body.resource.uri;
+  let pageToken = "";
+  for (let i = 0; i < 10; i++) {
+    const q = new URLSearchParams({ user, count: "100" });
+    if (pageToken) q.set("page_token", pageToken);
+    const list = await calendlyFetch(env, "/event_types?" + q.toString(), { method: "GET" });
+    if (list.status !== 200 || !list.body || !Array.isArray(list.body.collection)) {
+      return { ok: false, status: list.status };
+    }
+    for (const et of list.body.collection) {
+      if (et && et.uri && normSched(et.scheduling_url) === want) {
+        await eventTypeCachePut(want, et.uri);
+        return { ok: true, uri: et.uri };
+      }
+    }
+    pageToken = list.body.pagination && list.body.pagination.next_page_token;
+    if (!pageToken) break;
+  }
+  return { ok: false, status: 404 };
+}

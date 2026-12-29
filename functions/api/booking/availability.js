@@ -1,4 +1,4 @@
-import { json, configured, schedulingUrl, ptParts, addDays, dayStartMs, slotAllowed, fetchAvailable, rateLimit, clientIp, HORIZON_DAYS, AVAIL_CACHE_SECONDS, TZ } from "./_lib.js";
+import { json, configured, schedulingUrl, ptParts, addDays, dayStartMs, slotAllowed, fetchAvailable, resolveEventType, rateLimit, clientIp, HORIZON_DAYS, AVAIL_CACHE_SECONDS, TZ } from "./_lib.js";
 
 // GET /api/booking/availability
 // Returns bookable start times (UTC ISO) grouped by Pacific date, after applying the business rules.
@@ -30,8 +30,15 @@ export async function onRequestGet({ request, env, waitUntil }) {
   const lastDay = addDays(today, HORIZON_DAYS);
   const from = now + 60000; // start_time cannot be in the past
   const to = Math.min(dayStartMs(addDays(lastDay, 1)), now + 31 * 86400000 - 120000);
-  const r = await fetchAvailable(env, from, to);
+  const et = await resolveEventType(env);
+  if (!et.ok) {
+    return json({ ok: false, error: "not_configured", fallback_url: schedulingUrl(env) }, 503);
+  }
+  const r = await fetchAvailable(env, from, to, et.uri);
   if (!r.ok) {
+    if (r.status === 401 || r.status === 403) {
+      return json({ ok: false, error: "not_configured", fallback_url: schedulingUrl(env) }, 503);
+    }
     const code = r.status === 429 ? "rate_limited" : "unavailable";
     return json({ ok: false, error: code, fallback_url: schedulingUrl(env) }, r.status === 429 ? 429 : 502);
   }

@@ -190,6 +190,21 @@
   }
   var tick = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#C9A24D" stroke-width="1.8"/></svg>';
 
+  var PUBLIC_CALENDLY = "https://calendly.com/jonathanlopezrealestate/15-minute-call";
+  var UNCONFIRMED_TEXT = "I couldn't confirm that. Check your email for a confirmation before you pick another time.";
+
+  function publicPageUrl() {
+    var base = (cfg && cfg.fallback_url) || PUBLIC_CALENDLY;
+    try {
+      var c = new URL(base, location.origin);
+      if (c.pathname.indexOf("/api/booking/go") === 0) return PUBLIC_CALENDLY;
+      return c.toString();
+    } catch (e) { return PUBLIC_CALENDLY; }
+  }
+  function openPublicPage() {
+    location.assign(publicPageUrl());
+  }
+
   function open(btn) {
     opener = btn || doc.activeElement;
     // Pick up anything typed into the optional phone field after the form was sent.
@@ -205,9 +220,9 @@
     doc.documentElement.classList.add("jlb-lock");
     renderLoading();
     loadConfig().then(function () {
-      if (!cfg.enabled) { renderFallback("The booking calendar isn't available right now."); return; }
+      if (!cfg || !cfg.enabled) { openPublicPage(); return; }
       return loadSlots(false);
-    });
+    }).catch(function () { openPublicPage(); });
     track("booking_open", { placement: state.placement });
   }
   function close() {
@@ -234,7 +249,12 @@
       .then(function (res) {
         if (!state) return;
         state.loading = false;
-        if (!res.ok || !res.j.ok) { renderFallback(res.j && res.j.error === "rate_limited" ? "The calendar is busy right now." : "I couldn't load the available times."); return; }
+        if (!res.ok || !res.j.ok) {
+          if (res.j && res.j.fallback_url) cfg = Object.assign({}, cfg || {}, { fallback_url: res.j.fallback_url });
+          if (!res.j || res.j.error === "not_configured" || res.status === 401 || res.status === 403 || res.status === 503) { openPublicPage(); return; }
+          renderFallback(res.j && res.j.error === "rate_limited" ? "The calendar is busy right now." : "I couldn't load the available times.");
+          return;
+        }
         setSlots(res.j.slots || [], res.j.first_date, res.j.last_date);
         renderTime(true);
       })
@@ -467,6 +487,15 @@
         if (first) $("#jlb-" + first, dialog).focus();
         return;
       }
+      if (j.error === "unconfirmed" || j.error === "timeout") {
+        renderUnconfirmed(j.message || UNCONFIRMED_TEXT);
+        return;
+      }
+      if (j.error === "not_configured") {
+        if (j.fallback_url) cfg = Object.assign({}, cfg || {}, { fallback_url: j.fallback_url });
+        openPublicPage();
+        return;
+      }
       if (j.error === "slot_taken") {
         state.notice = "Sorry, that time was just taken. Please pick another time.";
         state.slot = null; state.requestId = null;
@@ -487,7 +516,8 @@
     }).catch(function () {
       state.sending = false;
       resetButton();
-      renderFallback("I couldn't finish booking your call here.");
+      // The request may have reached Calendly even if the browser did not get an answer.
+      renderUnconfirmed(UNCONFIRMED_TEXT);
     });
   }
   function resetButton() {
@@ -519,6 +549,18 @@
       return c.toString();
     } catch (e) { return base; }
   }
+  function renderUnconfirmed(msg) {
+    if (!state) return;
+    if (dialog.querySelector(".jlb-form")) saveDetails();
+    dialog.innerHTML = side(true, state.slot) + '<main class="jlb-main jlb-fallback"><div class="jlb-top">' + steps(1) + "</div>" +
+      '<h3 class="jlb-h" tabindex="-1">Please check your email</h3>' +
+      '<div class="jlb-alert" role="alert">' + esc(msg || UNCONFIRMED_TEXT) + "</div>" +
+      '<p class="jlb-changes">Or call or text me at <a href="tel:+13108614572">310.861.4572</a>.</p>' +
+      '<div class="jlb-bottom"><button type="button" class="jlb-link jlb-close">Close and go back</button></div></main>';
+    bindCommon();
+    focusFirst();
+  }
+
   function renderFallback(msg) {
     if (!state) return;
     if (dialog.querySelector(".jlb-form")) saveDetails();
@@ -565,7 +607,10 @@
     if (a) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      open(a);
+      loadConfig().then(function () {
+        if (!cfg || !cfg.enabled) { openPublicPage(); return; }
+        open(a);
+      }).catch(function () { openPublicPage(); });
       return;
     }
     var s = e.target && e.target.closest ? e.target.closest("[data-book-skip]") : null;
