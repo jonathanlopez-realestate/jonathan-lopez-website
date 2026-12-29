@@ -683,6 +683,41 @@ body.menu-open iframe[name="widgetCta"]{visibility:hidden!important;pointer-even
 section.jl-approved-bio{padding:36px 0 8px}
 .about .jl-approved-bio{margin-top:24px}
 </style>
+<style>
+.wh-videos{background:var(--ivory);padding:64px 0 56px;border-bottom:1px solid var(--hair-dark);position:relative}
+.wh-videos-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:28px}
+.wh-videos-head .display{margin-bottom:0;max-width:none;font-size:38px !important;line-height:1.15 !important;white-space:nowrap}
+.wh-videos-side{margin:0 0 8px;max-width:24em;font-size:15px;line-height:1.7;color:var(--muted)}
+.wh-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.wh-thumb{position:relative;aspect-ratio:4/5;overflow:hidden;background:#17232a}
+.wh-cover{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;display:block;color:inherit;font:inherit;z-index:1}
+.wh-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.wh-cover:focus-visible{outline:3px solid #f6f3ed;outline-offset:-6px;box-shadow:inset 0 0 0 9px #17232a}
+.wh-play{position:absolute;left:50%;top:74%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:1.5px solid rgba(246,243,237,.92);background:rgba(16,28,34,.46)}
+.wh-play::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:12px 0 12px 18px;border-color:transparent transparent transparent #f6f3ed}
+.wh-dur{position:absolute;top:14px;right:14px;background:rgba(16,28,34,.8);color:#f6f3ed;font-size:13px;font-weight:600;letter-spacing:.04em;padding:4px 8px}
+.wh-thumb video{display:block;width:100%;height:100%;object-fit:contain;background:#17232a}
+.wh-videos [hidden]{display:none !important}
+.wh-videos-foot{margin-top:34px}
+.wh-videos-source{margin:24px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+@media (max-width:1199px){
+ .wh-videos-head{flex-direction:column;align-items:flex-start;gap:12px}
+ .wh-videos-head .display{white-space:normal}
+ .wh-videos-side{margin:0;max-width:36em}
+}
+@media (min-width:700px) and (max-width:899px){
+ .wh-video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media (max-width:699px){
+ .wh-videos{padding:44px 0 40px}
+ .wh-videos-head .display{font-size:30px !important;line-height:1.15 !important;white-space:normal}
+ .wh-videos .eyebrow{letter-spacing:.18em;margin-bottom:18px}
+ .wh-video-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wh-videos-foot{margin-top:28px}
+ .wh-videos .cta{font-size:10px;letter-spacing:.065em;gap:12px;text-align:left;line-height:1.6;max-width:100%}
+ .wh-videos .cta:hover{gap:12px}
+}
+</style>
 </head>
 
 <body>
@@ -775,6 +810,55 @@ section.jl-approved-bio{padding:36px 0 8px}
     <p class="cred-note fine">Figures reflect Jim Sandoval and the <a href="https://jimsandovalgroup.com/" target="_blank" rel="noopener">group’s published claims</a>, not Jonathan’s individual sales or tenure.</p>
   </div>
 </section>
+
+<section class="wh-videos" id="whVideos" aria-labelledby="whVidTitle">
+  <div class="wrap">
+    <div class="wh-videos-head">
+      <div>
+        <p class="eyebrow">Woodland Hills video updates</p>
+        <h2 class="display display--m" id="whVidTitle">Woodland Hills, <em>explained in 30 seconds.</em></h2>
+      </div>
+      <p class="wh-videos-side">Short videos only about Woodland Hills, so a homeowner sees that you know their market before they ask what their home is worth.</p>
+    </div>
+    <div class="wh-video-grid">
+      <article class="wh-card">
+        <div class="wh-thumb">
+          <video preload="none" controls playsinline width="720" height="1280" hidden aria-label="33 Days vs. 61 Days: The $23K Pricing Gap in Woodland Hills" data-src="/assets/videos/woodland-hills-pricing-gap.mp4"></video>
+          <button class="wh-cover" type="button" aria-label="Play video: 33 Days vs. 61 Days, The $23K Pricing Gap in Woodland Hills (38 seconds)">
+            <img src="/assets/videos/woodland-hills-pricing-gap-cover.webp" width="864" height="1080" loading="lazy" decoding="async" alt="33 Days vs. 61 Days: The $23K Pricing Gap. What sitting an extra month costs in Woodland Hills">
+            <span class="wh-play" aria-hidden="true"></span>
+            <span class="wh-dur" aria-hidden="true">0:38</span>
+          </button>
+        </div>
+        <noscript><a href="/assets/videos/woodland-hills-pricing-gap.mp4">Watch the Woodland Hills pricing video</a></noscript>
+      </article>
+    </div>
+    <div class="wh-videos-foot">
+      <a class="cta" href="https://www.instagram.com/jonathanyouragent" target="_blank" rel="noopener noreferrer">Watch more Woodland Hills updates on Instagram <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+    <p class="wh-videos-source">Source: Redfin Woodland Hills Housing Market, three months ending November 2026. Deemed reliable but not guaranteed.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var section=document.getElementById("whVideos");
+  if(!section)return;
+  section.querySelectorAll(".wh-thumb").forEach(function(thumb){
+    var button=thumb.querySelector(".wh-cover"),video=thumb.querySelector("video");
+    button.addEventListener("click",function(){
+      if(!video.getAttribute("src")){
+        video.poster=button.querySelector("img").src;
+        video.src=video.getAttribute("data-src");
+      }
+      video.hidden=false;
+      button.hidden=true;
+      video.focus({preventScroll:true});
+      var playing=video.play();
+      if(playing&&playing.catch)playing.catch(function(){});
+    });
+  });
+})();
+</script>
 
 <!-- ===================== 3. VALUATION (concierge form) ===================== -->
 <section class="section section--dark on-dark" id="valuation" aria-labelledby="valTitle">
