@@ -14,7 +14,7 @@
      lead_step2_details for a successful second step, calculator_start, guide_download,
      contact_click (phone / text links).
    - Never reads or stores names, emails, phone numbers or addresses, and strips query
-     strings and fragments from every URL sent to Google Analytics.
+     strings from the event URLs it builds. (Google's own page view keeps the page address, including campaign tags.)
    - Fails safely: every hook is wrapped so a tracking error never stops a form.
    ========================================================= */
 (function () {
