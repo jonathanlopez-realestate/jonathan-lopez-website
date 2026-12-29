@@ -625,6 +625,20 @@
     }
   });
 
+  // Match the homepage hero booking button to the valuation button above it.
+  var heroCall = $("#hero-call");
+  var heroMain = $(".hero-sub > .cta");
+  if (heroCall && heroMain) {
+    var matchHeroWidth = function () {
+      heroCall.style.setProperty("--main-width", heroMain.getBoundingClientRect().width + "px");
+    };
+    matchHeroWidth();
+    window.addEventListener("resize", matchHeroWidth);
+    window.addEventListener("load", matchHeroWidth);
+    if (window.ResizeObserver) new ResizeObserver(matchHeroWidth).observe(heroMain);
+    if (doc.fonts) doc.fonts.ready.then(matchHeroWidth);
+  }
+
   // Warm the public config so the first open is quick.
   if (doc.querySelector("[data-book-open]")) {
     if (window.requestIdleCallback) requestIdleCallback(function () { loadConfig(); }, { timeout: 4000 });
