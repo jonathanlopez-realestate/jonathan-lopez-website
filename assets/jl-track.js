@@ -4,8 +4,7 @@
 
    - Loads Google Analytics 4 after the page has loaded (never blocks first paint),
      with Google signals and ad personalization signals off.
-     Not loaded when the browser sends Global Privacy Control, in ?preview=1 mode,
-     or while the Measurement ID below is still the placeholder.
+     Not loaded when the browser sends Global Privacy Control or in ?preview=1 mode.
    - Remembers, for this browser tab session, how the visitor first arrived:
      utm_source, utm_medium, utm_campaign, utm_content, ?src=, referring site, landing path.
    - Adds that arrival source to each lead form's Web3Forms submission and appends a short
@@ -22,7 +21,7 @@
   "use strict";
 
   /* ---------- SETTINGS ---------- */
-  var GA_MEASUREMENT_ID = "G-PLACEHOLDER";   // replace with the real G- ID (only here)
+  var GA_MEASUREMENT_ID = "G-D6XWWKG060";
   var STORE_KEY = "jl_arrival_v1";
   /* ------------------------------ */
 
@@ -141,9 +140,7 @@
 
   /* ---------- Google Analytics 4 ---------- */
   var IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(loc.hostname);
-  // The placeholder never loads Google on the live site. On localhost only (local testing) it loads,
-  // so the event code can be checked with every Google request intercepted.
-  var gaAllowed = !PREVIEW && !GPC && (/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) || (IS_LOCAL && GA_MEASUREMENT_ID === "G-PLACEHOLDER"));
+  var gaAllowed = !PREVIEW && !GPC && (/^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID));
   var gaLoaded = false;
   function gtag() { window.dataLayer.push(arguments); }
   function cleanUrl(u) {
@@ -159,12 +156,19 @@
       window.gtag("js", new Date());
       var ref = document.referrer || "";
       var refClean = ref ? (isOwnHost(hostOf(ref)) ? cleanUrl(ref) : safe(function () { return new URL(ref).origin + "/"; }, "")) : "";
-      window.gtag("config", GA_MEASUREMENT_ID, {
+      var cfg = {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         page_location: loc.origin + loc.pathname,
         page_referrer: refClean
+      };
+      // The query string is stripped above, so pass the cleaned campaign tags explicitly.
+      var q = new URLSearchParams(loc.search);
+      [["utm_source", "campaign_source"], ["utm_medium", "campaign_medium"], ["utm_campaign", "campaign_name"], ["utm_content", "campaign_content"]].forEach(function (m) {
+        var v = cleanTag(q.get(m[0]));
+        if (v) cfg[m[1]] = v;
       });
+      window.gtag("config", GA_MEASUREMENT_ID, cfg);
       var s = document.createElement("script");
       s.async = true;
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
@@ -455,6 +459,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   afterLoad(loadGA);
 
-  // Small read-only hook for local testing.
-  safe(function () { window.__jlTrack = { arrival: captureArrival, sourceLine: sourceLine, gaAllowed: gaAllowed, gpc: GPC, preview: PREVIEW }; });
+  // Shared hook for other scripts (booking window).
+  safe(function () { window.__jlTrack = { event: gaEvent, arrival: captureArrival, sourceLine: sourceLine, gaAllowed: gaAllowed, gpc: GPC, preview: PREVIEW }; });
 })();
