@@ -188,7 +188,7 @@
     var names = ["1. Time", "2. Details", "3. Confirmed"];
     return '<ol class="jlb-steps">' + names.map(function (s, i) { return '<li' + (i === n ? ' class="is-active" aria-current="step"' : "") + ">" + s + "</li>"; }).join("") + "</ol>";
   }
-  var tick = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#C9A24D" stroke-width="1.8"/></svg>';
+  var tick = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="' + (doc.body.classList.contains("home-booking") ? "#D8C19B" : "#C9A24D") + '" stroke-width="1.8"/></svg>';
 
   var PUBLIC_CALENDLY = "https://calendly.com/jonathanlopezrealestate/15-minute-call";
   var UNCONFIRMED_TEXT = "I couldn't confirm that. Check your email for a confirmation before you pick another time.";
@@ -280,7 +280,7 @@
       '<h3 class="jlb-h">Select a date and time</h3>' +
       '<div class="jlb-pick"><div class="jlb-cal">' + calendarHtml() +
       '<p class="jlb-legend"><span class="jlb-swatch" aria-hidden="true"></span><span>' + (state.date ? "Selected: " + esc(keyLabel(state.date)) : "Pick a date") + "</span></p>" +
-      '<div class="jlb-tz"><b>Pacific Time (PT)</b><p class="jlb-hours">Every day, 7:30 AM to 8:30 PM PT.<br>Book at least 1 hour ahead.</p></div></div>' +
+      '<div class="jlb-tz"><b>Pacific Time (PT)</b><p class="jlb-hours">' + (doc.body.classList.contains("home-booking") ? "" : "Every day, 7:30 AM to 8:30 PM PT.<br>") + 'Book at least 1 hour ahead.</p></div></div>' +
       '<div class="jlb-times">' + timesHtml() + "</div></div>" +
       '<div class="jlb-bottom"><button type="button" class="jlb-link jlb-close">Close and go back</button></div></main>';
     bindCommon();
@@ -583,7 +583,7 @@
     var b = state.booked;
     var first = (b.name || "").trim().split(/\s+/)[0];
     dialog.innerHTML = side(true, b.start) + '<main class="jlb-main jlb-done"><div class="jlb-top">' + steps(2) + "</div>" +
-      '<div class="jlb-donehead"><span class="jlb-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="#C9A24D" stroke-width="1.8"/></svg></span><h3 class="jlb-h" tabindex="-1">Your call is booked.</h3></div>' +
+      '<div class="jlb-donehead"><span class="jlb-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="' + (doc.body.classList.contains("home-booking") ? "#D8C19B" : "#C9A24D") + '" stroke-width="1.8"/></svg></span><h3 class="jlb-h" tabindex="-1">Your call is booked.</h3></div>' +
       '<p class="jlb-confirm" role="status">' + (first ? "Thanks, " + esc(first) + ". " : "Thanks. ") + "I\'ll call you then.</p>" +
       '<dl class="jlb-summary">' +
       '<div class="jlb-row"><dt>Date</dt><dd>' + esc(longDate(b.start)) + "</dd></div>" +
