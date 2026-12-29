@@ -624,6 +624,16 @@ form[data-dir="back"] .step:not([hidden]){animation-name:stepBack}
 .foot-brand p{margin:20px 0 0;max-width:24em;line-height:1.7}
 .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;font-size:11.5px;letter-spacing:.06em;color:rgba(246,243,237,.5);line-height:1.7}
 
+/* Woodland Hills videos: hover and play transition use the site's card lift and easing (2026-12-28) */
+.wh-card{transition:transform .25s ease,box-shadow .25s ease}
+.wh-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(23,35,42,.09)}
+.wh-play{transition:background .4s var(--ease),border-color .4s var(--ease)}
+.wh-cover:hover .wh-play,.wh-cover:focus-visible .wh-play{background:rgba(16,28,34,.72);border-color:var(--gold-light)}
+.wh-thumb video{opacity:0;transition:opacity .6s var(--ease)}
+.wh-thumb.is-playing video{opacity:1}
+.wh-thumb .wh-cover{transition:opacity .6s var(--ease)}
+.wh-thumb.is-playing .wh-cover{opacity:0;pointer-events:none}
+
 /* ---------- Scroll reveal ---------- */
 .js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
 .js [data-reveal].is-in{opacity:1;transform:none}
@@ -719,6 +729,94 @@ section.jl-approved-bio{padding:36px 0 8px}
 }
 </style>
 <link rel="stylesheet" href="/assets/footer-follow.css?v=20261228">
+<script type="application/ld+json" id="whVideosSchema">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "VideoObject",
+   "@id": "https://jonathanlopezrealestate.com/#video-woodland-hills-pricing-gap",
+   "name": "33 Days vs. 61 Days: The $23K Pricing Gap in Woodland Hills",
+   "description": "Jonathan Lopez explains the two speeds of the Woodland Hills market. Hot homes go pending in about 33 days and close near list price, while average homes sit about 61 days and close about 2% below list, roughly $23,000 on the median price, before an extra month of bills. Pricing right from day one, using what actually closed nearby, helps protect what a seller walks away with.",
+   "thumbnailUrl": [
+    "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-pricing-gap-cover.webp"
+   ],
+   "contentUrl": "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-pricing-gap.mp4",
+   "uploadDate": "2026-12-28T16:38:15-08:00",
+   "duration": "PT38S",
+   "inLanguage": "en",
+   "isFamilyFriendly": true,
+   "transcript": "Homeowners in Woodland Hills. There are two speeds in this market right now. 33 days or 61 days and the gap can cost you around $23,000. Hot homes go pending in 33 days and close near list price. Average homes sit 61 days and close about 2% below list, which is roughly $23,000 on our 1.17 million dollar median before an extra month of bills. And 30% of listings had to cut their price. Price right from day one using what actually closed near you. Comment GUIDE for my free Seller's Guide or click the link in my bio.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://jonathanlopezrealestate.com/#person",
+    "name": "Jonathan Lopez"
+   },
+   "publisher": {
+    "@id": "https://jonathanlopezrealestate.com/#business"
+   },
+   "about": {
+    "@type": "Place",
+    "name": "Woodland Hills, CA"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://jonathanlopezrealestate.com/#video-woodland-hills-south-vs-north",
+   "name": "South of Ventura vs. North: What Affects Home Value in Woodland Hills",
+   "description": "Jonathan Lopez compares Woodland Hills homes south of Ventura Boulevard (91364) with homes to the north (91367), using closed sales from January through October 2026. The south side had a higher middle price, but the north side brought more per square foot, so being south of Ventura does not always mean more value. Before pricing a home, compare it with nearby homes of similar size, lot, and condition.",
+   "thumbnailUrl": [
+    "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-south-vs-north-cover.webp"
+   ],
+   "contentUrl": "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-south-vs-north.mp4",
+   "uploadDate": "2026-12-28T17:40:15-08:00",
+   "duration": "PT34S",
+   "inLanguage": "en",
+   "isFamilyFriendly": true,
+   "transcript": "South of Ventura doesn't always mean more value. In Woodland Hills, the middle price per square foot from January through October was $647 north of Ventura and $613 to the south. The homes that closed south of Ventura were a little bigger. Their middle price was $1.42 million, compared with $1.36 million up north. Before pricing your own home, compare it with nearby homes of similar size, lot, and condition. Comment VALUE for my free Seller's Guide.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://jonathanlopezrealestate.com/#person",
+    "name": "Jonathan Lopez"
+   },
+   "publisher": {
+    "@id": "https://jonathanlopezrealestate.com/#business"
+   },
+   "about": {
+    "@type": "Place",
+    "name": "Woodland Hills, CA"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://jonathanlopezrealestate.com/#video-woodland-hills-price-cuts",
+   "name": "Why 30.3% of Woodland Hills Homes Cut Their Price",
+   "description": "Jonathan Lopez explains why 30.3% of Woodland Hills homes had price cuts, based on Redfin's November 2026 figure. Some sellers start too high compared with similar homes, and buyers notice repairs left unfinished. From January through October 2026, homes with a price cut took a middle 74 days on the market, compared with 16 days for other homes. Before listing, check recent closed sales, fix small issues, and see what else is for sale.",
+   "thumbnailUrl": [
+    "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-price-cuts-cover.webp"
+   ],
+   "contentUrl": "https://jonathanlopezrealestate.com/assets/videos/woodland-hills-price-cuts.mp4",
+   "uploadDate": "2026-12-28T17:40:15-08:00",
+   "duration": "PT31S",
+   "inLanguage": "en",
+   "isFamilyFriendly": true,
+   "transcript": "30.3% of Woodland Hills homes had price cuts. That's Redfin's November figure. Sometimes sellers start too high compared with similar homes. Other times, buyers see repairs left unfinished. From January through October, the middle time on the market was 74 days for homes with a price cut and 16 days for other homes. Before listing, check recent closed sales, fix small issues, and see what else is for sale. Comment LAUNCH for my free Seller's Guide.",
+   "creator": {
+    "@type": "Person",
+    "@id": "https://jonathanlopezrealestate.com/#person",
+    "name": "Jonathan Lopez"
+   },
+   "publisher": {
+    "@id": "https://jonathanlopezrealestate.com/#business"
+   },
+   "about": {
+    "@type": "Place",
+    "name": "Woodland Hills, CA"
+   }
+  }
+ ]
+}
+</script>
 </head>
 
 <body>
@@ -797,7 +895,7 @@ section.jl-approved-bio{padding:36px 0 8px}
     <ul class="cred-items">
       <li>
         <strong data-count-to="700" data-count-suffix="+">700+</strong>
-        <span>Homes sold by team leader Jim Sandoval</span>
+        <span>Homes closed by team leader Jim Sandoval</span>
       </li>
       <li>
         <strong data-count-to="0.01" data-count-prefix="Top " data-count-suffix="%" data-count-decimals="2">Top 0.01%</strong>
@@ -816,13 +914,13 @@ section.jl-approved-bio{padding:36px 0 8px}
   <div class="wrap">
     <div class="wh-videos-head">
       <div>
-        <p class="eyebrow">Woodland Hills video updates</p>
-        <h2 class="display display--m" id="whVidTitle">Woodland Hills, <em>explained in 30 seconds.</em></h2>
+        <p class="eyebrow" data-reveal>Woodland Hills video updates</p>
+        <h2 class="display display--m" id="whVidTitle" data-reveal style="--d:.08s">Woodland Hills, <em>explained in 30 seconds.</em></h2>
       </div>
-      <p class="wh-videos-side">Short videos only about Woodland Hills, so a homeowner sees that you know their market before they ask what their home is worth.</p>
+      <p class="wh-videos-side" data-reveal style="--d:.16s">Short videos only about Woodland Hills, so a homeowner sees that you know their market before they ask what their home is worth.</p>
     </div>
     <div class="wh-video-grid">
-      <article class="wh-card">
+      <article class="wh-card" data-reveal>
         <div class="wh-thumb">
           <video preload="none" controls playsinline width="720" height="1280" hidden aria-label="33 Days vs. 61 Days: The $23K Pricing Gap in Woodland Hills" data-src="/assets/videos/woodland-hills-pricing-gap.mp4"></video>
           <button class="wh-cover" type="button" aria-label="Play video: 33 Days vs. 61 Days, The $23K Pricing Gap in Woodland Hills (38 seconds)">
@@ -833,7 +931,7 @@ section.jl-approved-bio{padding:36px 0 8px}
         </div>
         <noscript><a href="/assets/videos/woodland-hills-pricing-gap.mp4">Watch the Woodland Hills pricing video</a></noscript>
       </article>
-      <article class="wh-card">
+      <article class="wh-card" data-reveal style="--d:.12s">
         <div class="wh-thumb">
           <video preload="none" controls playsinline width="720" height="1280" hidden aria-label="South of Ventura vs. North: What Affects Home Value in Woodland Hills" data-src="/assets/videos/woodland-hills-south-vs-north.mp4"></video>
           <button class="wh-cover" type="button" aria-label="Play video: South of Ventura vs. North, What Affects Home Value in Woodland Hills (34 seconds)">
@@ -844,7 +942,7 @@ section.jl-approved-bio{padding:36px 0 8px}
         </div>
         <noscript><a href="/assets/videos/woodland-hills-south-vs-north.mp4">Watch the South of Ventura vs. North Woodland Hills video</a></noscript>
       </article>
-      <article class="wh-card">
+      <article class="wh-card" data-reveal style="--d:.24s">
         <div class="wh-thumb">
           <video preload="none" controls playsinline width="720" height="1280" hidden aria-label="Why 30.3% of Woodland Hills Homes Cut Their Price" data-src="/assets/videos/woodland-hills-price-cuts.mp4"></video>
           <button class="wh-cover" type="button" aria-label="Play video: 30.3% Cut Their Price, How to List Your Home Right in Woodland Hills (31 seconds)">
@@ -856,16 +954,17 @@ section.jl-approved-bio{padding:36px 0 8px}
         <noscript><a href="/assets/videos/woodland-hills-price-cuts.mp4">Watch the Woodland Hills price cuts video</a></noscript>
       </article>
     </div>
-    <div class="wh-videos-foot">
+    <div class="wh-videos-foot" data-reveal style="--d:.36s">
       <a class="cta" href="https://www.instagram.com/jonathanyouragent" target="_blank" rel="noopener noreferrer">Watch more Woodland Hills updates on Instagram <span class="arrow" aria-hidden="true"></span></a>
     </div>
-    <p class="wh-videos-source">Sources: Pricing Gap from Redfin Woodland Hills Housing Market, three months ending November 2026. South vs. North and price cut timing from CRMLS closed single family sales, Woodland Hills ZIPs 91364 (pulled Dec 23, 2026) and 91367 (pulled Dec 17, 2026), Jan 1 to Oct 31, 2026. Price cuts share from Redfin Woodland Hills Housing Market, November 2026 (checked Dec 28, 2026). Deemed reliable but not guaranteed.</p>
+    <p class="wh-videos-source" data-reveal style="--d:.42s">Sources: Pricing Gap from Redfin Woodland Hills Housing Market, three months ending November 2026. South vs. North and price cut timing from CRMLS closed single family sales, Woodland Hills ZIPs 91364 (pulled Dec 23, 2026) and 91367 (pulled Dec 17, 2026), Jan 1 to Oct 31, 2026. Price cuts share from Redfin Woodland Hills Housing Market, November 2026 (checked Dec 28, 2026). Deemed reliable but not guaranteed.</p>
   </div>
 </section>
 <script>
 (function(){
   var section=document.getElementById("whVideos");
   if(!section)return;
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   section.querySelectorAll(".wh-thumb").forEach(function(thumb){
     var button=thumb.querySelector(".wh-cover"),video=thumb.querySelector("video");
     button.addEventListener("click",function(){
@@ -874,7 +973,12 @@ section.jl-approved-bio{padding:36px 0 8px}
         video.src=video.getAttribute("data-src");
       }
       video.hidden=false;
-      button.hidden=true;
+      button.setAttribute("tabindex","-1");
+      button.setAttribute("aria-hidden","true");
+      void thumb.offsetWidth;
+      thumb.classList.add("is-playing");
+      var hideCover=function(){button.hidden=true};
+      if(reduceMotion){hideCover()}else{setTimeout(hideCover,650)}
       video.focus({preventScroll:true});
       var playing=video.play();
       if(playing&&playing.catch)playing.catch(function(){});
@@ -889,7 +993,7 @@ section.jl-approved-bio{padding:36px 0 8px}
     <div>
       <p class="eyebrow" data-reveal>A private valuation</p>
       <h2 class="display display--m" id="valTitle" data-reveal style="--d:.08s">What’s your <em>home</em> worth?</h2>
-      <p class="lede" data-reveal style="--d:.16s">A considered estimate, prepared personally from the homes that have actually sold around yours. Not an algorithm, and not a Zestimate.</p>
+      <p class="lede" data-reveal style="--d:.16s">A considered estimate, prepared personally from the homes that have actually closed around yours. Not an algorithm, and not a Zestimate.</p>
       <ol class="notes" data-reveal style="--d:.24s">
         <li><span class="n">01</span><span><b>Comparable sales, read closely</b>Recent closings near you, adjusted for the details that matter.</span></li>
         <li><span class="n">02</span><span><b>Prepared by me, not a program</b>Jonathan Lopez, Realtor, Jim Sandoval Group.</span></li>
@@ -1043,7 +1147,7 @@ section.jl-approved-bio{padding:36px 0 8px}
     <div class="teasers">
       <a class="teaser" href="/street-report" data-reveal>
         <span class="teaser-k">The Street Report</span>
-        <h3>What sold on your street.</h3>
+        <h3>What closed on your street.</h3>
         <p>A private summary of recent sales on and around your street, prepared from the MLS and sent by email. Complimentary, with quarterly updates if you’d like.</p>
         <span class="cta">Request your report <span class="arrow" aria-hidden="true"></span></span>
       </a>

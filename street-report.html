@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Street Report: What Sold on Your Street | Jonathan Lopez</title>
+<title>The Street Report: What Closed on Your Street | Jonathan Lopez</title>
 <meta name="description" content="A private report of the recent sales on and around your street, prepared from the MLS by a local Realtor. Complimentary, by email.">
 <link rel="canonical" href="https://jonathanlopezrealestate.com/street-report">
 <link rel="icon" href="assets/favicon.ico">
@@ -69,7 +69,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
 
     <div class="jl-head">
       <p class="jl-eyebrow" data-jl-reveal>The Street Report</p>
-      <h1 class="jl-display" id="jl-sr-title" data-jl-reveal style="--jl-delay:.08s">What sold on <em>your</em> street.</h1>
+      <h1 class="jl-display" id="jl-sr-title" data-jl-reveal style="--jl-delay:.08s">What closed on <em>your</em> street.</h1>
     </div>
 
     <div class="jl-intro">
@@ -86,12 +86,12 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
           </div>
 
           <div class="jl-tabs" role="tablist" aria-label="Sample report sections">
-            <button class="jl-tab" role="tab" id="jl-tab-sold" aria-controls="jl-panel-sold" aria-selected="true">Recently sold</button>
+            <button class="jl-tab" role="tab" id="jl-tab-sold" aria-controls="jl-panel-sold" aria-selected="true">Recently closed</button>
             <button class="jl-tab" role="tab" id="jl-tab-escrow" aria-controls="jl-panel-escrow" aria-selected="false" tabindex="-1">In escrow</button>
             <button class="jl-tab" role="tab" id="jl-tab-q" aria-controls="jl-panel-q" aria-selected="false" tabindex="-1">Quarterly view</button>
           </div>
 
-          <!-- Recently sold -->
+          <!-- Recently closed -->
           <div class="jl-panel" id="jl-panel-sold" role="tabpanel" aria-labelledby="jl-tab-sold" data-sample-sold>
             <div class="jl-radius" role="group" aria-label="Distance">
               <span>Distance</span>
@@ -106,7 +106,7 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
                 </button>
                 <div class="jl-res-body" id="jl-r1"><div>
                   <dl class="jl-facts">
-                    <div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div>
+                    <div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div>
                   </dl>
                 </div></div>
               </li>
@@ -114,37 +114,37 @@ function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListen
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r2">
                   <span class="jl-res-name">Residence B<small>On your street</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r2"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r2"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
               <li class="jl-res">
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r3">
                   <span class="jl-res-name">Residence C<small>One street over</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r3"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r3"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
               <li class="jl-res" hidden>
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r4">
                   <span class="jl-res-name">Residence D<small>Within &frac14; mile</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r4"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r4"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
               <li class="jl-res" hidden>
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r5">
                   <span class="jl-res-name">Residence E<small>Within &frac14; mile</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r5"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r5"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
               <li class="jl-res" hidden>
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r6">
                   <span class="jl-res-name">Residence F<small>Within &frac12; mile</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r6"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r6"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
               <li class="jl-res" hidden>
                 <button class="jl-res-head" type="button" aria-expanded="false" aria-controls="jl-r7">
                   <span class="jl-res-name">Residence G<small>Within &frac12; mile</small></span><span class="jl-res-price">$ &mdash;</span><span class="jl-plus" aria-hidden="true"></span>
                 </button>
-                <div class="jl-res-body" id="jl-r7"><div><dl class="jl-facts"><div><dt>Sold</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
+                <div class="jl-res-body" id="jl-r7"><div><dl class="jl-facts"><div><dt>Closed</dt><dd>&mdash;</dd></div><div><dt>Beds / baths</dt><dd>&mdash;</dd></div><div><dt>Interior</dt><dd>&mdash; sq ft</dd></div><div><dt>Days on market</dt><dd>&mdash;</dd></div><div><dt>Sale to list</dt><dd>&mdash; %</dd></div></dl></div></div>
               </li>
             </ul>
             <p class="jl-doc-foot">Showing <span data-radius-count>3 sample residences</span>. Your report lists every recent closing in the distance you choose.</p>
