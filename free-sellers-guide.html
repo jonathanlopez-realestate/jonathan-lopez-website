@@ -66,6 +66,7 @@
 .hv-sub{font-size:15px;margin:18px 0 0}
 }
 </style><link rel="stylesheet" href="/assets/footer-follow.css?v=20261228">
+<link rel="stylesheet" href="/assets/booking.css?v=20261228">
 </head><body>
 <div class="top"><div class="wrap"><span>San Fernando Valley &amp; Greater Los Angeles</span><span>CA DRE #02282844</span></div></div>
 <header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="Jonathan Lopez Real Estate"><span class="brand-mark" aria-hidden="true">JL</span><span class="brand-descriptor">Jonathan Lopez<br>Real Estate</span></a></div></header>
@@ -91,10 +92,19 @@
     <button type="submit" class="btn sg-big" id="sg-submit" style="width:100%">Send Me the Guide</button>
     <p class="sg-fine">Jonathan may follow up by email. <a href="/privacy-policy">Privacy Policy</a></p>
   </div>
-  <div class="sg-step" id="sg-step2" data-step="2" hidden>
-    <h2 id="sg-thanks">Your guide is ready!</h2>
-    <p>Download it now and keep it handy.</p>
-    <a class="btn sg-big" id="sg-dl" href="assets/Sellers-Guide.pdf" download style="width:100%">Download the Seller's Guide (PDF)</a>
+  <div class="sg-step book-card" id="sg-step2" data-step="2" hidden>
+    <h2 id="sg-thanks">Your guide is ready.</h2>
+    <p>Save a copy to read whenever you like.</p>
+    <a class="btn sg-big guide-download" id="sg-dl" href="assets/Sellers-Guide.pdf" download style="width:100%">Download my Seller's Guide</a>
+    <div class="book-after" data-book-after="sellers-guide">
+      <p class="book-kicker">Optional</p>
+      <p class="book-title">Have questions about selling?</p>
+      <p class="book-copy">Pick a time for a free 15-minute call with me.</p>
+      <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="sellers-guide">Pick a time</a>
+      <button type="button" class="book-skip" data-book-skip>No thanks, I'll just read the guide</button>
+    </div>
+    <details class="book-more" id="sg-more">
+    <summary>Add details about my home (optional)</summary>
     <div class="sg-addr" id="sg-addr-box">
       <h3>Want a more accurate home value?</h3>
       <p>Optional: add your address and Jonathan will include a value note by email.</p>
@@ -103,6 +113,7 @@
       <button type="button" class="btn btn-dark" id="sg-addr-send" style="width:100%">Send My Details</button>
       <button type="button" class="sg-skip" id="sg-skip">Skip, I'm all set</button>
     </div>
+    </details>
     <p class="sg-addr-done" id="sg-addr-done" hidden style="margin:18px 0 0;font-weight:700;color:var(--gold-ink)">Got it. Jonathan will email your value note.</p>
     <p class="sg-talk">Prefer to talk? Call or text <a href="tel:+13108614572">(310) 861-4572</a></p>
   </div>
@@ -204,7 +215,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  $('fub-note').value='Sellers Guide - Social';
  var o=base('Sellers Guide - Social',"Seller's Guide request – Social");o.Message=$('fub-note').value;
  send(o).then(function(){
-  var fn=nm.value.trim().split(/\s+/)[0];$('sg-thanks').textContent=fn?'Thanks, '+fn+'! Your guide is ready.':'Your guide is ready!';
+  var fn=nm.value.trim().split(/\s+/)[0];$('sg-thanks').textContent='Your guide is ready.';
   b.disabled=false;b.textContent='Send Me the Guide';go(2);
  }).catch(function(){b.disabled=false;b.textContent='Send Me the Guide';err.innerHTML=ERR;err.style.display='block'})});
 $('sg-addr-send').addEventListener('click',function(){var a=$('addr').value.trim(),ph=$('sg-phone').value.trim();if(!a&&!ph){$('addr').focus();return}
@@ -220,6 +231,7 @@ $('sg-addr-send').addEventListener('click',function(){var a=$('addr').value.trim
   $('sg-addr-box').hidden=true;$('sg-addr-done').hidden=false;
  }).catch(function(){b.disabled=false;b.textContent='Send My Details';err.innerHTML=ERR;err.style.display='block'})});
 $('sg-skip').addEventListener('click',function(){$('sg-addr-box').hidden=true});
+(function(){var box=$('sg-addr-box'),more=$('sg-more');if(!box||!more||!window.MutationObserver)return;new MutationObserver(function(){more.hidden=box.hidden}).observe(box,{attributes:true,attributeFilter:['hidden']})})();
 if(PREVIEW&&/[?&]step=2\b/.test(location.search)){go(2)}
 })();</script>
 <!-- begin deferred FUB Widget Tracker Code -->
@@ -231,4 +243,5 @@ function initFubPixel() {
 }
 function initFubPixelOnEvent(e){initFubPixel(),e.currentTarget.removeEventListener(e.type,initFubPixelOnEvent)}document.addEventListener("DOMContentLoaded",function(){setTimeout(initFubPixel,3500)}),document.addEventListener("scroll",initFubPixelOnEvent),document.addEventListener("mousemove",initFubPixelOnEvent),document.addEventListener("touchstart",initFubPixelOnEvent);
 </script>
+<script src="/assets/booking.js?v=20261228" defer></script>
 </body></html>

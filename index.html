@@ -817,6 +817,7 @@ section.jl-approved-bio{padding:36px 0 8px}
  ]
 }
 </script>
+<link rel="stylesheet" href="/assets/booking.css?v=20261228">
 </head>
 
 <body>
@@ -907,6 +908,20 @@ section.jl-approved-bio{padding:36px 0 8px}
       </li>
     </ul>
     <p class="cred-note fine">Figures reflect Jim Sandoval and the <a href="https://jimsandovalgroup.com/" target="_blank" rel="noopener">group’s published claims</a>, not Jonathan’s individual sales or tenure.</p>
+  </div>
+</section>
+
+<section class="book-call" id="book-call" aria-labelledby="bookTitle">
+  <div class="book-inner">
+    <div>
+      <p class="book-eyebrow">Free 15-minute phone call</p>
+      <h2 class="book-heading" id="bookTitle">Book a 15-minute call with me</h2>
+      <p class="book-lede">Pick a time and I'll call you. You can ask me anything about selling.</p>
+    </div>
+    <div class="book-actions">
+      <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="home-section">Pick a time <span aria-hidden="true">&rarr;</span></a>
+      <p class="book-hours">Every day, 7:30 AM to 8:30 PM PT</p>
+    </div>
   </div>
 </section>
 
@@ -1060,12 +1075,17 @@ section.jl-approved-bio{padding:36px 0 8px}
         <p class="fine" style="margin-top:22px"><a href="/privacy-policy">Privacy Policy</a>. If your property is currently listed, please disregard.</p>
       </form>
 
-      <div class="success" hidden>
+      <div class="success book-restyled" hidden>
         <span class="rule"></span>
-        <h3>Thank you<span data-first-name></span>.</h3>
-        <p data-show-if="Property Address">I’ll study the recent sales around <span data-fill="Property Address"></span> and send your valuation by email.</p>
-        <p data-show-if="!Property Address">I’ll be in touch by email shortly to confirm the address, then prepare your valuation.</p>
-        <p>Should you prefer to talk it through, I’m at <a class="tlink" href="tel:+13108614572">(310) 861-4572</a>.</p>
+        <h3>Your home value request is in.</h3>
+        <p>I'll follow up with you by email about your home's value.</p>
+        <div class="book-after" data-book-after="home-value">
+          <p class="book-kicker">Optional</p>
+          <p class="book-title">Have questions about your home?</p>
+          <p class="book-copy">Pick a time and I'll call you.</p>
+          <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="home-value">Pick a time</a>
+          <button type="button" class="book-skip" data-book-skip>No thanks, I'll wait for my email</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1526,5 +1546,6 @@ section.jl-approved-bio{padding:36px 0 8px}
   });
 })();
 </script>
+<script src="/assets/booking.js?v=20261228" defer></script>
 </body>
 </html>

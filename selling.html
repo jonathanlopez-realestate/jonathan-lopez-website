@@ -213,6 +213,7 @@ section.jl-approved-bio{padding:36px 0 8px}
 .about .jl-approved-bio{margin-top:24px}
 </style>
 <link rel="stylesheet" href="/assets/footer-follow.css?v=20261228">
+<link rel="stylesheet" href="/assets/booking.css?v=20261228">
 </head>
 <body>
 
@@ -373,6 +374,19 @@ section.jl-approved-bio{padding:36px 0 8px}
 
 </div>
 </article>
+<section class="book-call book-page" id="book-call" aria-labelledby="bookTitle">
+  <div class="book-inner">
+    <div>
+      <p class="book-eyebrow">Free 15-minute phone call</p>
+      <h2 class="book-heading" id="bookTitle">Book a 15-minute call with me</h2>
+      <p class="book-lede">Pick a time and I'll call you. You can ask me anything about selling.</p>
+    </div>
+    <div class="book-actions">
+      <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="selling">Pick a time <span aria-hidden="true">&rarr;</span></a>
+      <p class="book-hours">Every day, 7:30 AM to 8:30 PM PT</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot jl-shared-footer">
@@ -473,5 +487,6 @@ $('sy-skip').addEventListener('click',function(){$('sy-addr-box').hidden=true});
 if(PREVIEW&&/[?&]step=2\b/.test(location.search)){go(2)}
 })();</script>
 <script defer src="/assets/nav.js?v=20261031"></script>
+<script src="/assets/booking.js?v=20261228" defer></script>
 </body>
 </html>
