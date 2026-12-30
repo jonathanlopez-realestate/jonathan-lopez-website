@@ -1,4 +1,4 @@
-/* Phone form call and text consent. */
+/* Mockup: phone form consent for broker review. */
 form .jl-call-consent-wrap {
   display: block;
   box-sizing: border-box;
@@ -12,7 +12,8 @@ form .jl-call-consent-wrap {
   text-align: left;
   opacity: 1;
 }
-form .jl-call-consent-wrap .jl-call-consent {
+form .jl-call-consent-wrap .jl-call-consent,
+form .jl-call-consent-wrap .jl-call-marketing {
   font-family: Montserrat, Arial, sans-serif;
   font-size: 15px;
   font-weight: 400;
@@ -31,4 +32,25 @@ form .jl-call-consent-wrap a {
   text-decoration: underline;
   text-underline-offset: 2px;
   opacity: 1;
+}
+form .jl-call-consent-wrap .jl-call-marketing {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #0B1F33;
+  cursor: pointer;
+  min-height: 44px;
+}
+form .jl-call-consent-wrap .jl-call-marketing input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: auto;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 2px 0 0;
+  padding: 0;
+  flex: 0 0 20px;
+  accent-color: #0B1F33;
 }
