@@ -385,20 +385,132 @@ section.jl-approved-bio{padding:36px 0 8px}
 
 </div>
 </article>
-<section class="book-call book-page" id="book-call" aria-labelledby="bookTitle">
-  <div class="book-inner">
+</main>
+<style>
+/* Homepage booking section */
+#book-call.book-call--home{--cream:var(--ivory);--display-weight:400;--ease:cubic-bezier(.22,.7,.18,1);--field:#faf9f6;--field-border:#bbb9b1;--font:Jost, Arial, sans-serif;--font-display:"Bodoni Moda", "Bodoni MT", Didot, serif;--gold:#b49461;--gold-ink:#80643d;--gold-light:#d8c19b;--gutter:clamp(22px,6vw,80px);--hair-light:rgba(246,243,237,.18);--ivory:#f6f3ed;--max:1240px;--muted:#58646a;--night:#17232a;--post-body:#39464b;--rule:#d9d2c7;--sand:#e6dfd2;--text:#29333a;--topbar:#101c22;--warm-rule:#c7bcaa}
+body.home-booking .jlb-overlay{--cream:var(--ivory);--display-weight:400;--ease:cubic-bezier(.22,.7,.18,1);--field:#faf9f6;--field-border:#bbb9b1;--font:Jost, Arial, sans-serif;--font-display:"Bodoni Moda", "Bodoni MT", Didot, serif;--gold:#b49461;--gold-ink:#80643d;--gold-light:#d8c19b;--gutter:clamp(22px,6vw,80px);--hair-light:rgba(246,243,237,.18);--ivory:#f6f3ed;--max:1240px;--muted:#58646a;--night:#17232a;--post-body:#39464b;--rule:#d9d2c7;--sand:#e6dfd2;--text:#29333a;--topbar:#101c22;--warm-rule:#c7bcaa;-webkit-font-smoothing:antialiased}
+/* Homepage booking section. Other pages keep the shared booking styles. */
+#book-call.book-call--home{background:var(--sand);color:var(--text);padding:clamp(64px,7vw,96px) 0;border-top:0;border-bottom:0;font-family:var(--font);scroll-margin-top:74px}
+#book-call.book-call--home .book-inner{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px 64px}
+#book-call.book-call--home .book-inner>div{min-width:0}
+#book-call.book-call--home .book-eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 28px;font:700 11px/1.7 var(--font);letter-spacing:.28em;text-transform:uppercase;color:var(--text)}
+#book-call.book-call--home .book-eyebrow::before{content:"";width:40px;height:1px;background:currentColor;opacity:.7;flex:none}
+#book-call.book-call--home h2.book-heading{margin:0 0 20px;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.015em;color:var(--night);text-wrap:balance}
+#book-call.book-call--home .book-lede{margin:0;max-width:34em;font-size:clamp(16px,1.8vw,19px);line-height:1.8;color:var(--post-body)}
+#book-call.book-call--home .book-actions{display:flex;align-items:center;min-width:0}
+#book-call.book-call--home a.book-btn{position:relative;display:inline-flex!important;justify-content:center;align-items:center;gap:18px;width:auto;min-height:56px;padding:0 30px!important;background:var(--night)!important;border:1px solid var(--night)!important;border-radius:0;color:var(--ivory)!important;font-family:var(--font)!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.24em!important;text-transform:uppercase!important;line-height:1.7;text-align:center;text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+#book-call.book-call--home a.book-btn::before{content:"";display:block!important;position:absolute;inset:0;z-index:-1;background:var(--ivory);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+#book-call.book-call--home a.book-btn:hover,#book-call.book-call--home a.book-btn:focus-visible{background:var(--night)!important;color:var(--night)!important}
+#book-call.book-call--home a.book-btn:hover::before,#book-call.book-call--home a.book-btn:focus-visible::before{transform:scaleY(1)}
+#book-call.book-call--home a.book-btn .arrow{transition:width .55s var(--ease)}
+#book-call.book-call--home a.book-btn:hover .arrow{width:42px}
+#book-call.book-call--home a.book-btn:focus-visible{outline:2px solid var(--night);outline-offset:4px}
+@media(max-width:899px){
+ #book-call.book-call--home .book-inner{grid-template-columns:1fr;gap:32px}
+ #book-call.book-call--home a.book-btn{width:100%;padding:12px 20px!important}
+}
+@media(max-width:699px){
+ #book-call.book-call--home{padding:56px 0}
+ #book-call.book-call--home .book-eyebrow{letter-spacing:.18em;margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ #book-call.book-call--home a.book-btn,#book-call.book-call--home a.book-btn::before,#book-call.book-call--home a.book-btn .arrow{transition:none}
+}
+
+body.home-booking .jlb button:focus-visible,body.home-booking .jlb a:focus-visible,body.home-booking .jlb input:focus-visible{outline:3px solid var(--gold-light)}
+body.home-booking .jlb-overlay{background:color-mix(in srgb,var(--topbar) 76%,transparent);color:var(--night)}
+body.home-booking .jlb{border-top:3px solid var(--gold)}
+body.home-booking .jlb-side{background:var(--night);color:var(--cream)}
+body.home-booking .jlb-label{color:var(--gold-ink)}
+body.home-booking .jlb-side .jlb-label{color:var(--gold-light)}
+body.home-booking .jlb-side .jlb-label:before{border-top:1px solid var(--gold-light)}
+body.home-booking .jlb-side h2{color:var(--cream)}
+body.home-booking .jlb-lede{color:var(--cream)}
+body.home-booking .jlb-facts{border-top:1px solid var(--gold-light)}
+body.home-booking .jlb-fact{border-bottom:1px solid var(--hair-light);color:var(--cream)}
+body.home-booking .jlb-top{border-bottom:1px solid var(--gold)}
+body.home-booking .jlb-steps li{color:var(--muted)}
+body.home-booking .jlb-steps li.is-active{color:var(--night)}
+body.home-booking .jlb h3.jlb-h{color:var(--night)}
+body.home-booking .jlb h4.jlb-h4{color:var(--night)}
+body.home-booking .jlb-arrow{border:1px solid var(--warm-rule);color:var(--night)}
+body.home-booking .jlb-dow{color:var(--post-body)}
+body.home-booking .jlb-day{border-bottom:1px solid var(--rule);background:var(--field);color:var(--night)}
+body.home-booking .jlb-day[disabled]{border-bottom-color:var(--sand)}
+body.home-booking .jlb-day.is-selected{background:var(--night);box-shadow:inset 0 -4px 0 var(--gold);border-bottom-color:var(--night)}
+body.home-booking .jlb-day:not([disabled]):not(.is-selected){text-decoration-color:var(--gold-ink)}
+body.home-booking .jlb-swatch{background:var(--night);box-shadow:inset 0 -3px 0 var(--gold)}
+body.home-booking .jlb-tz{border-top:1px solid var(--warm-rule)}
+body.home-booking .jlb-slot{border:1px solid var(--field-border);background:var(--field);color:var(--night)}
+body.home-booking .jlb-slot.is-selected{background:var(--night);border-color:var(--night);box-shadow:inset 0 -4px 0 var(--gold)}
+body.home-booking .jlb-small{color:var(--post-body)}
+body.home-booking .jlb-primary{background:var(--gold-light);border:1px solid var(--gold-light);color:var(--night)}
+body.home-booking .jlb-bottom{border-top:1px solid var(--warm-rule)}
+body.home-booking .jlb-link{color:var(--night)}
+body.home-booking .jlb a.jlb-link{color:var(--night)}
+body.home-booking .jlb-appt{background:var(--night);color:var(--cream)}
+body.home-booking .jlb-field label{color:var(--night)}
+body.home-booking .jlb-field label span{color:var(--post-body)}
+body.home-booking .jlb-field label>span{color:var(--night)}
+body.home-booking .jlb-field input{border:1px solid var(--muted);background:var(--field);color:var(--night)}
+body.home-booking .jlb-hint{color:var(--post-body)}
+body.home-booking .jlb-consent{border:1px solid var(--rule);background:var(--sand)}
+body.home-booking .jlb-consent a{color:var(--night)}
+body.home-booking .jlb-alert{color:var(--night)}
+body.home-booking .jlb-alert a{color:var(--night)}
+body.home-booking .jlb-summary{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+body.home-booking .jlb-row dt{color:var(--gold-ink)}
+body.home-booking .jlb-check{background:var(--night)}
+@media(max-width:799px){
+body.home-booking .jlb-side{border-bottom:1px solid var(--gold-light)}
+body.home-booking .jlb-fact+.jlb-fact{border-left:1px solid var(--gold)}
+body.home-booking .jlb-times{border-top:1px solid var(--gold)}
+}
+body.home-booking .jlb button:focus-visible,body.home-booking .jlb a:focus-visible,body.home-booking .jlb input:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+body.home-booking .jlb-side button:focus-visible,body.home-booking .jlb-side a:focus-visible{outline-color:var(--gold-light)}
+body.home-booking .jlb-primary:hover:not([disabled]){background:var(--sand);border-color:var(--sand)}
+
+
+#book-call.book-call--home .arrow{position:relative;width:30px;height:1px;background:currentColor;flex:0 0 auto}
+#book-call.book-call--home .arrow::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+#book-call.book-call--home,#book-call.book-call--home *,#book-call.book-call--home *::before,#book-call.book-call--home *::after{box-sizing:border-box}
+#book-call.book-call--home{font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+#book-call.book-call--home .book-inner{width:auto}
+#book-call.book-call--home .book-reveal-pending[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+#book-call.book-call--home .is-in[data-reveal]{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){
+ #book-call.book-call--home *, #book-call.book-call--home *::before,#book-call.book-call--home *::after{animation:none!important;transition:none!important}
+ #book-call.book-call--home [data-reveal]{opacity:1;transform:none}
+}
+</style>
+<section class="book-call book-call--home" id="book-call" aria-labelledby="bookTitle">
+  <div class="wrap book-inner">
     <div>
-      <p class="book-eyebrow">Free 15-minute phone call</p>
-      <h2 class="book-heading" id="bookTitle">Book a 15-minute call with me</h2>
-      <p class="book-lede">Pick a time and I'll call you. You can ask me anything about selling.</p>
+      <p class="book-eyebrow" data-reveal>Free 15-minute phone call</p>
+      <h2 class="book-heading" id="bookTitle" data-reveal style="--d:.08s">Book a 15-minute call with me</h2>
+      <p class="book-lede" data-reveal style="--d:.16s">Pick a time and I'll call you. You can ask me anything about selling.</p>
     </div>
-    <div class="book-actions">
-      <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="selling">Pick a time <span aria-hidden="true">&rarr;</span></a>
-      <p class="book-hours">Every day, 7:30 AM to 8:30 PM PT</p>
+    <div class="book-actions" data-reveal style="--d:.24s">
+      <a class="book-btn" href="/api/booking/go" data-book-open data-book-placement="selling">Pick a time <span class="arrow" aria-hidden="true"></span></a>
     </div>
   </div>
 </section>
-</main>
+<script>
+document.body.classList.add("home-booking");
+(function(){
+ var s=document.getElementById("book-call");
+ var rv=Array.prototype.slice.call(s.querySelectorAll("[data-reveal]"));
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)){
+   rv.forEach(function(e){e.classList.add("is-in")});
+   return;
+ }
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(en.isIntersecting){en.target.classList.remove("book-reveal-pending");en.target.classList.add("is-in");io.unobserve(en.target)}
+ })},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+ rv.forEach(function(e){e.classList.add("book-reveal-pending");io.observe(e)});
+})();
+</script>
 
 <footer class="foot jl-shared-footer">
   <div class="jl-shared-wrap">
