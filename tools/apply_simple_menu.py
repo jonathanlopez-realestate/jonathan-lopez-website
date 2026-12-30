@@ -1,32 +1,51 @@
 #!/usr/bin/env python3
-"""Apply the simplified navigation mockup to named HTML pages.
+"""Apply or refresh the simplified site menu approved by Jonathan on 12/29/2026.
 
-Usage: python3 tools/apply_simple_menu.py index.html neighborhoods/walnut-acres.html sellers-guide.html
-Only the pages explicitly named on the command line are changed.
+The menu: Selling, Buying and Neighborhoods dropdowns (Neighborhoods grouped by city),
+Blog, small About and Contact links, and a gold "Book a 15-Minute Call" button on desktop;
+on phones a hamburger opens a full-screen menu with the same groups, the booking button
+and tap-to-call 310.861.4572. Markup comes from this file; the neighborhood list and city
+groups come from tools/neighborhoods_nav.json.
+
+Usage:
+  python3 tools/apply_simple_menu.py PAGE [PAGE ...]   convert named pages that still have an old menu
+  python3 tools/apply_simple_menu.py --all [--check]   convert every public page that has an old nav menu, plus /net-sheet
+  python3 tools/apply_simple_menu.py --refresh [--check]  rebuild the menu markup on every page that already has it
+                                                       (used by tools/update_neighborhood_nav.py)
+
+Never touched: pages with no nav menu (free-sellers-guide, thank-you pages, the hidden
+door-knocker pages home-value-c/d/m/w) and /rules (kept exactly as approved separately).
 """
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = "https://calendly.com/jonathanlopezrealestate/15-minute-call"
-CITIES = [
-    ("Woodland Hills", [
-        ("Walnut Acres", "walnut-acres"),
-        ("Kingswood", "kingswood"),
-        ("Warner Center Condos", "warner-center-condos"),
-        ("Corbin Palms", "corbin-palms"),
-        ("South of Ventura Boulevard", "south-of-ventura-boulevard"),
-        ("Girard Tract", "girard-tract"),
-    ]),
-    ("Calabasas", [
-        ("Calabasas Park Estates", "calabasas-park-estates"),
-        ("The Oaks of Calabasas", "the-oaks-of-calabasas"),
-    ]),
-    ("Encino", [
-        ("Encino South of the Boulevard", "encino-south-of-the-boulevard"),
-    ]),
-]
+CITY_ORDER = ["Woodland Hills", "Calabasas", "Encino"]
+SKIP = {
+    "rules.html",  # approved separately on 12/29/2026; keep intact
+    "free-sellers-guide.html", "thank-you.html", "thank-you-contact.html",
+    "home-value-c.html", "home-value-d.html", "home-value-m.html", "home-value-w.html",
+}
+ADD_MENU_WITHOUT_NAV = {"net-sheet/index.html"}  # calculator page has a header but no menu today
+
+def load_cities():
+    cfg = json.loads((ROOT / "tools" / "neighborhoods_nav.json").read_text())
+    order = cfg.get("city_order", CITY_ORDER)
+    groups = {c: [] for c in order}
+    for n in cfg["neighborhoods"]:
+        city = n.get("city")
+        if city not in groups:
+            raise SystemExit(f"{n['url']}: missing or unknown city {city!r}; use one of {order}")
+        url = n["url"]
+        if not url.startswith("/neighborhoods/") or url.endswith(".html"):
+            raise SystemExit(f"unclean neighborhood URL: {url}")
+        groups[city].append((n["label"], url[len("/neighborhoods/"):]))
+    return [(c, groups[c]) for c in order if groups[c]]
+
+CITIES = load_cities()
 GROUPS = [
     ("selling", "Selling", [
         ("Home Value", "/#valuation"),
@@ -102,42 +121,142 @@ def element_end(text, start, tag):
             depth += 1
     raise ValueError(f"Unclosed {tag}")
 
-def apply(name):
-    p = ROOT / name
-    t = p.read_text()
+ASSETS = ('<link rel="stylesheet" href="/assets/simple-menu.css?v=20261229">\n'
+          '<script defer src="/assets/simple-menu.js?v=20261229"></script>\n')
+
+def header_kind(header_tag, name):
+    if 'id="siteHead"' in header_tag:
+        return "home"
+    if name == "net-sheet/index.html":
+        return "calc"
+    if 'class="site-header"' in header_tag:
+        return "blog"
+    return "inner"
+
+def add_class(header, cls):
+    m = re.search(r'<header class="([^"]*)"', header)
+    if not m:
+        raise ValueError("header has no class attribute")
+    if cls in m.group(1).split():
+        return header
+    return header[:m.start(1)] + m.group(1) + " " + cls + header[m.end(1):]
+
+def apply_text(t, name):
+    """Return the page with the simplified menu. Raises if the page cannot be converted."""
     if 'id="jlsm-menu"' in t:
-        raise SystemExit(f"{name} already has the simplified menu")
+        raise ValueError(f"{name} already has the simplified menu")
     h = re.search(r"<header\b[^>]*>", t)
     if not h:
-        raise SystemExit(f"{name}: no header")
+        raise ValueError(f"{name}: no header")
     he = element_end(t, h.start(), "header")
     header = t[h.start():he]
-    n = re.search(r"<nav\b[^>]*>", header)
-    if not n:
-        raise SystemExit(f"{name}: no navigation")
-    ne = element_end(header, n.start(), "nav")
+    kind = header_kind(h.group(0), name)
     desk, mobile = navigation()
-    header = header[:n.start()] + desk + header[ne:]
-    home = 'id="siteHead"' in h.group(0)
-    variant = "jlsm-home" if home else "jlsm-inner"
-    header = re.sub(r'<header class="([^"]*)"', lambda m: f'<header class="{m.group(1)} {variant}"', header, count=1)
+    n = re.search(r"<nav\b[^>]*>", header)
+    if n:
+        ne = element_end(header, n.start(), "nav")
+        header = header[:n.start()] + desk + header[ne:]
+    elif kind == "calc":
+        phone = re.search(r'\s*<a class="header-phone"[^>]*>.*?</a>', header, re.S)
+        if phone:
+            header = header[:phone.start()] + header[phone.end():]
+        close = header.rfind("</div>")
+        header = header[:close].rstrip() + "\n      " + desk + "\n    " + header[close:]
+    else:
+        raise ValueError(f"{name}: no navigation")
+    variant = {"home": "jlsm-home", "blog": "jlsm-blog", "calc": "jlsm-calc"}.get(kind, "jlsm-inner")
+    header = add_class(header, variant)
     t = t[:h.start()] + header + "\n" + mobile + t[he:]
     old = t.find('<div class="menu" id="menu"')
     if old != -1:
         t = t[:old] + t[element_end(t, old, "div"):].lstrip("\n")
-    if home:
+    if kind == "home" and "  /* ---------- Menu ---------- */" in t:
         a = t.index("  /* ---------- Menu ---------- */")
         b = t.index("  /* ---------- Scroll reveal ---------- */")
         t = t[:a] + "  /* Menu behavior is in /assets/simple-menu.js. */\n\n" + t[b:]
-    t = t.replace("</head>", '<link rel="stylesheet" href="/assets/simple-menu.css?v=20261229">\n<script defer src="/assets/simple-menu.js?v=20261229"></script>\n</head>', 1)
-    p.write_text(t)
+    if "simple-menu.css" not in t:
+        if "</head>" in t:
+            t = t.replace("</head>", ASSETS + "</head>", 1)
+        else:
+            # A few neighborhood pages have no closing </head>; load the assets before <body>.
+            m = re.search(r"<body\b", t)
+            if not m:
+                raise ValueError(f"{name}: no </head> or <body> to attach menu assets")
+            t = t[:m.start()] + ASSETS + t[m.start():]
+    return t
 
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
+def refresh_text(t, name):
+    """Replace the simplified menu markup on a converted page with freshly generated markup."""
+    desk, mobile = navigation()
+    d = t.find('<nav class="jlsm jlsm-desk"')
+    if d == -1:
+        raise ValueError(f"{name}: simplified desktop menu not found")
+    end = element_end(t, d, "nav")
+    wrap = '<div class="jlsm-mobile-wrap">'
+    if t.startswith(wrap, end):
+        end = element_end(t, end, "div")
+    t = t[:d] + desk + t[end:]
+    m = t.find('<div class="jlsm jlsm-mobile" id="jlsm-menu"')
+    if m == -1:
+        raise ValueError(f"{name}: simplified mobile menu not found")
+    t = t[:m] + mobile + t[element_end(t, m, "div"):]
+    return t
+
+def html_pages():
+    for f in sorted(ROOT.rglob("*.html")):
+        rel = f.relative_to(ROOT)
+        if any(part.startswith(".") or part in ("node_modules", "mockup", "live") for part in rel.parts):
+            continue
+        yield rel.as_posix(), f
+
+def has_old_menu(t):
+    return ('id="nav-more-panel"' in t) or ('<div class="menu" id="menu"' in t)
+
+def main():
+    args = sys.argv[1:]
+    check = "--check" in args
+    args = [a for a in args if a != "--check"]
     expected = {slug for _, pages in CITIES for _, slug in pages}
     actual = {p.stem for p in (ROOT / "neighborhoods").glob("*.html") if p.stem != "index"}
     if expected != actual:
         raise SystemExit(f"Neighborhood list differs from repository: expected {sorted(expected)}, found {sorted(actual)}")
-    for filename in sys.argv[1:]:
-        apply(filename)
+    changed = []
+    if args == ["--refresh"]:
+        for name, f in html_pages():
+            t = f.read_text()
+            if 'id="jlsm-menu"' not in t:
+                continue
+            new = refresh_text(t, name)
+            if new != t:
+                changed.append(name)
+                if not check:
+                    f.write_text(new)
+    elif args == ["--all"]:
+        for name, f in html_pages():
+            if name in SKIP:
+                continue
+            t = f.read_text()
+            if 'id="jlsm-menu"' in t:
+                continue
+            if not has_old_menu(t) and name not in ADD_MENU_WITHOUT_NAV:
+                continue
+            changed.append(name)
+            if not check:
+                f.write_text(apply_text(t, name))
+            else:
+                apply_text(t, name)
+    elif args and not any(a.startswith("--") for a in args):
+        for name in args:
+            f = ROOT / name
+            if not check:
+                f.write_text(apply_text(f.read_text(), name))
+            changed.append(name)
+    else:
+        raise SystemExit(__doc__)
+    print(("would change: " if check else "changed: ") + str(len(changed)))
+    for c in changed:
+        print("  ", c)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

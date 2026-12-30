@@ -166,3 +166,36 @@ html .jlsm-mobile .jlsm-nbpanel .jlsm-all.jlsm-all{margin-top:6px;min-height:42p
 }
 
 html .jlsm-mobile .jlsm-scroll > *{flex-shrink:0}
+
+/* Blog-post headers (light background originally): same dark bar and menu as the rest of the site */
+html header.site-header.jlsm-blog{background:#17232a;color:#f6f3ed;border-bottom:1px solid rgba(216,193,155,.22);padding:14px 0}
+html header.site-header.jlsm-blog .brand{color:#f6f3ed}
+html header.site-header.jlsm-blog .brand:hover{text-decoration:none}
+html header.site-header.jlsm-blog .brand-tag{color:#d8c19b}
+html header.site-header.jlsm-blog .wrap{flex-wrap:nowrap;gap:14px}
+@media(min-width:1024px){
+ html header.site-header.jlsm-blog .wrap{max-width:1240px;padding-left:32px;padding-right:32px}
+ html header.site-header.jlsm-blog .brand{white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1279px){
+ html header.site-header.jlsm-blog .brand-tag{display:none}
+ html header.site-header.jlsm-blog .wrap{padding-left:24px;padding-right:24px}
+ html header.site-header.jlsm-blog .jlsm-desk{gap:12px}
+ html header.site-header.jlsm-blog .jlsm-desk a.jlsm-book{padding:9px 10px}
+}
+html header.site-header.jlsm-blog > .wrap > .jlsm-desk{margin-left:auto}
+@media(max-width:1023px){
+ html header.site-header.jlsm-blog > .wrap > .jlsm-mobile-wrap{display:flex!important;margin-left:auto}
+}
+@media(max-width:700px){
+ html header.site-header.jlsm-blog .wrap{padding-right:20px;flex-wrap:wrap;row-gap:2px}
+ html header.site-header.jlsm-blog .brand-tag{flex-basis:100%;order:3;margin:0}
+ html header.site-header.jlsm-blog > .wrap > .jlsm-mobile-wrap{order:2}
+}
+
+/* Seller Calculator header (/net-sheet) */
+html header.site-header.jlsm-calc .header-inner{gap:20px}
+html header.site-header.jlsm-calc .header-inner > .jlsm-desk{margin-left:auto}
+@media(max-width:1023px){
+ html header.site-header.jlsm-calc .header-inner > .jlsm-mobile-wrap{display:flex!important;margin-left:auto}
+}

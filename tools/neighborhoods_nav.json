@@ -1,5 +1,5 @@
 {
-  "_comment": "Published neighborhood pages shown in the site menus (hamburger dropdown on inner pages and blog posts, full-screen menu on the homepage/ask/street-report). Add a new published page here, then run: python3 tools/update_neighborhood_nav.py . Use clean extensionless URLs only.",
+  "_comment": "Published neighborhood pages shown in the simplified site menu (approved by Jonathan 12/29/2026), grouped by city under Neighborhoods. When a new neighborhood page is published, add it here with its label, clean extensionless url, and city (Woodland Hills, Calabasas, or Encino), then run: python3 tools/update_neighborhood_nav.py . That refreshes the Neighborhoods group on every page that has the simplified menu. Order within each city follows the order in this list.",
   "hub": {
     "label": "Neighborhoods",
     "url": "/neighborhoods/"
@@ -7,39 +7,53 @@
   "neighborhoods": [
     {
       "label": "Walnut Acres",
-      "url": "/neighborhoods/walnut-acres"
+      "url": "/neighborhoods/walnut-acres",
+      "city": "Woodland Hills"
     },
     {
       "label": "Kingswood",
-      "url": "/neighborhoods/kingswood"
+      "url": "/neighborhoods/kingswood",
+      "city": "Woodland Hills"
     },
     {
       "label": "Warner Center Condos",
-      "url": "/neighborhoods/warner-center-condos"
+      "url": "/neighborhoods/warner-center-condos",
+      "city": "Woodland Hills"
     },
     {
       "label": "Corbin Palms",
-      "url": "/neighborhoods/corbin-palms"
+      "url": "/neighborhoods/corbin-palms",
+      "city": "Woodland Hills"
     },
     {
       "label": "South of Ventura Boulevard",
-      "url": "/neighborhoods/south-of-ventura-boulevard"
+      "url": "/neighborhoods/south-of-ventura-boulevard",
+      "city": "Woodland Hills"
     },
     {
       "label": "Girard Tract",
-      "url": "/neighborhoods/girard-tract"
+      "url": "/neighborhoods/girard-tract",
+      "city": "Woodland Hills"
     },
     {
       "label": "Calabasas Park Estates",
-      "url": "/neighborhoods/calabasas-park-estates"
+      "url": "/neighborhoods/calabasas-park-estates",
+      "city": "Calabasas"
     },
     {
       "label": "Encino South of the Boulevard",
-      "url": "/neighborhoods/encino-south-of-the-boulevard"
+      "url": "/neighborhoods/encino-south-of-the-boulevard",
+      "city": "Encino"
     },
     {
       "label": "The Oaks of Calabasas",
-      "url": "/neighborhoods/the-oaks-of-calabasas"
+      "url": "/neighborhoods/the-oaks-of-calabasas",
+      "city": "Calabasas"
     }
+  ],
+  "city_order": [
+    "Woodland Hills",
+    "Calabasas",
+    "Encino"
   ]
 }
