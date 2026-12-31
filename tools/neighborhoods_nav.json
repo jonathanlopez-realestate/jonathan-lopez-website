@@ -49,6 +49,11 @@
       "label": "The Oaks of Calabasas",
       "url": "/neighborhoods/the-oaks-of-calabasas",
       "city": "Calabasas"
+    },
+    {
+      "label": "Calabasas Hills",
+      "url": "/neighborhoods/calabasas-hills",
+      "city": "Calabasas"
     }
   ],
   "city_order": [
